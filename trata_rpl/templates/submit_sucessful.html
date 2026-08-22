@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratamento Realizado com Sucesso!</title>
+    <!-- Adicione os links do Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    {% load static %}
+    <link rel="icon" href="{% static 'trata_rpl/aircraft.ico' %}" type="image/x-icon">
+    <style>
+        body {
+            /* Adiciona a imagem da carta como plano de fundo */
+            background-image: url("{% static 'trata_rpl/chart.png' %}");
+            background-size: cover; 
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            opacity: 1.1; 
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px; 
+            margin-bottom: 80px; /* Adiciona margem na parte inferior do conteúdo */
+        }
+
+        .check-image {
+            width: 150px; 
+            margin: 20px auto; 
+        }
+
+        .arquivos-container {
+            margin-top: 30px;
+            text-align: center; 
+            list-style: none; 
+        }        
+        
+        .arquivos-container ul {
+            margin-top: 30px;
+            list-style: none; 
+        }
+        
+        .arquivos-container li {
+            margin-bottom: 10px; 
+        }
+
+        .download-text {
+            font-size: 18px; 
+            font-weight: bold;
+            margin: 20px auto; 
+        }
+
+        .download-link {
+            display: inline-block; 
+            margin: 10px;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        /* Estilo para centralizar o botão "Voltar" abaixo do conteúdo */
+        .back-button {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Envio dos Erros Realizado com Sucesso!</h1>
+        <div class="image-container">            
+            <img src="{% static 'trata_rpl/check.png' %}" alt="Imagem" class="check-image">
+        </div>
+        <p class="download-text">
+            Nossa equipe de desenvolvedores irá trabalhar o mais rápido possível para implementar as modificações necessárias para os próximos RPLs.
+        </p>
+    </div>
+    <a href="{% url 'index' %}" class="btn btn-secondary back-button">Voltar</a>
+    <div style="position: fixed; bottom: 10px; right: 10px; color: #777;">Desenvolvido pela TIOP - CINDACTA III</div>
+
+    <!-- Adiciona os scripts do Bootstrap e jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

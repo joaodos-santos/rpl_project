@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratamento Realizado com Sucesso!</title>
+    <!-- Adicione os links do Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    {% load static %}
+    <link rel="icon" href="{% static 'trata_rpl/aircraft.ico' %}" type="image/x-icon">
+    <style>
+        body {
+            /* Adiciona a imagem da carta como plano de fundo */
+            background-image: url("{% static 'trata_rpl/chart.png' %}");
+            background-size: cover; 
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            opacity: 1.1; 
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px; 
+        }
+
+        .check-image {
+            width: 150px; 
+            margin: 20px auto; 
+        }
+
+        .arquivos-container {
+            margin-top: 30px;
+            text-align: center; 
+            list-style: none; 
+        }        
+        
+        .arquivos-container ul {
+            margin-top: 30px;
+            list-style: none; 
+        }
+        
+        .arquivos-container li {
+            margin-bottom: 10px; 
+        }
+
+        .download-text {
+            font-size: 18px; 
+            font-weight: bold;
+            margin: 20px auto; 
+        }
+
+        .download-link {
+            display: inline-block; 
+            margin: 10px;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tratamento Realizado com Sucesso!</h1>
+        <div class="image-container">            
+            <img src="{% static 'trata_rpl/check.png' %}" alt="Imagem" class="check-image">
+        </div>
+
+        {% if info %}
+            <div class="info-container">
+                <h2 class="mb-3">Informações:</h2>
+                <pre>{{ info|safe }}</pre>
+            </div>
+        {% endif %}
+
+        {% if arquivo_corrigido %}
+            <div class="arquivos-container">
+                <h2 class="mb-3">Arquivos gerados:</h2>
+                <ul>
+                    <li><a href="{% url 'download_file' arquivo_corrigido %}" class="download-link download-trigger" download>Download Arquivo RPLs Corrigidos</a></li>
+                    <li><a href="{% url 'download_file' arquivo_removidos %}" class="download-link download-trigger" download>Download Arquivo RPLs Removidos</a></li>
+                    <li><a href="{% url 'download_file' arquivo_estatistica %}" class="download-link download-trigger" download>Download Arquivo de Estatística</a></li>
+                    <li><a href="{% url 'download_file' arquivo_detalhado %}" class="download-link download-trigger" download>Download Arquivo Detalhado</a></li>
+                </ul>                
+            </div>
+        {% endif %}
+
+        <p class="download-text">
+            Realizar o download do arquivo RPLs CORRIGIDOS e importar no SAGITARIO para liberação do RPL.
+        </p>
+    </div>
+    <div style="position: fixed; top: 10px; right: 10px;">
+        <a href="{% url 'index' %}" class="btn btn-secondary">Voltar</a>
+    </div>
+    <div style="position: fixed; bottom: 10px; right: 10px; color: #777;">Desenvolvido pela TIOP - CINDACTA III</div>
+
+    <!-- Adiciona os scripts do Bootstrap e jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var downloadTriggers = document.querySelectorAll('.download-trigger');
+    
+            downloadTriggers.forEach(function(trigger) {
+                trigger.addEventListener('click', function(event) {
+                    var href = this.getAttribute('href');
+                    
+                    // Faz uma requisição HEAD para verificar se o arquivo existe
+                    var xhr = new XMLHttpRequest();
+                    xhr.open('HEAD', href, true);
+                    xhr.onreadystatechange = function() {
+                        if (xhr.readyState === 4) {
+                            // Se o status for 404 (não encontrado), redireciona para a página de erro
+                            if (xhr.status === 404) {
+                                window.location.href = "{% url 'script_error' %}";
+                            } else {
+                                // Se o arquivo existe, permite o comportamento padrão (download)
+                                window.location.href = href;
+                            }
+                        }
+                    };
+                    xhr.send();
+    
+                    // Impede o comportamento padrão de clicar no link
+                    event.preventDefault();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

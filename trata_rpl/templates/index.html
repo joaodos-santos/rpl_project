@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratamento de RPL</title>
+    <!-- Adicione os links do Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    
+    <link rel="icon" href="{% static 'trata_rpl/aircraft.ico' %}" type="image/x-icon">
+
+    <style>
+        body {
+            /* Adicione a imagem como plano de fundo sem repetição e com transparência */
+            background-image: url("{% static 'trata_rpl/chart.png' %}");
+            background-size: cover; /* Ajuste para cobrir toda a tela */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Evita rolagem da imagem com a página */
+            opacity: 1.1; /* Ajuste conforme necessário para a transparência */
+            margin: 0; /* Remova a margem padrão para evitar espaçamento */
+            height: 100vh; /* 100% da altura da viewport */
+            display: flex; /* Utilize flex para centralizar conteúdo verticalmente */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; /* Centraliza verticalmente */
+        }
+
+        .rpl-info {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.7); /* Adiciona fundo branco com transparência */
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .button-container {
+            text-align: left;
+            width: 200px;
+            border: 2px solid #ccc; /* Adiciona uma borda ao redor */
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px; /* Ajuste o espaçamento superior */
+        }
+
+        .button-container h4 {
+            font-size: 18px; /* Tamanho menor do texto */
+            margin-bottom: 10px;
+            text-align: center; /* Centraliza o texto */
+        }
+
+        .button-container a {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        .infoModal {
+            display: none;
+        }
+        .help-link {
+            margin-top: 20px; /* Adicione margem para afastar a mensagem do bloco central */
+            text-align: center; /* Centraliza o link */
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <img src="{% static 'trata_rpl/decea.png' %}" alt="Imagem" width="150">
+        <h1 style="font-size: 38px; margin-bottom: 20px;">Tratamento Automatizado de RPL</h1>
+    </div>
+
+    <div class="main-content">
+        <div class="button-container">
+            <h4>Selecione um Centro para Tratamento do RPL</h4>
+            <a href="/cindacta1" class="btn btn-primary">CINDACTA I</a>
+            <a href="/cindacta2" class="btn btn-primary">CINDACTA II</a>
+            <a href="/cindacta3" class="btn btn-primary">CINDACTA III</a>
+            <a href="/cindacta4" class="btn btn-primary">CINDACTA IV</a>
+        </div>
+    </div>
+    <div class="help-link">
+        <a href="/wiki">Precisa de ajuda? Visite nossa página de Wiki.</a>
+    </div>
+    <div class="footer">
+        <p>Desenvolvido pela TIOP - CINDACTA III</p>
+    </div>
+    <div class="rpl-info">
+        <p>RPL disponível no portal do CGNA: {{ rpl_info }}</p>
+    </div>
+    <div class="modal" tabindex="-1" role="dialog" id="infoModal">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger">IMPORTANTE</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Após a liberação do arquivo CORRIGIDO no SAGITARIO, caso seja exibido algum erro, é essencial que os erros e suas devidas correções sejam remetidas à equipe de desenvolvimento, para manter a aplicação atualizada. Email: dossantosjbssj@fab.mil.br
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Adicione os scripts do Bootstrap e jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+    <script>
+        // Adicione script para exibir o modal ao carregar a página
+        $(document).ready(function () {
+            $('#infoModal').modal('show');
+        });
+    </script>
+
+    </body>
+
+</html>

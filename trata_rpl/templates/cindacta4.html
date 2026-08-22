@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratamento de RPL</title>
+    <!-- Links do Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    {% load static %}  
+    <link rel="icon" href="{% static 'trata_rpl/aircraft.ico' %}" type="image/x-icon">
+    <style>
+        body {
+            /* Adiciona a imagem da carta como plano de fundo */ 
+            background-image: url("{% static 'trata_rpl/card.png' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            opacity: 1.1;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;             
+        }
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+        }
+        .text-container {
+            margin-top: 30px; 
+            text-align: right;
+        }
+        .title {
+            margin-top: 30px; 
+        }
+        .image-container {
+            margin-top: 30px; 
+        }
+        /* Estilos para o pop-up usando Bootstrap classes */
+        .popup {
+            display: block;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            max-width: 300px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #ddd; /* Adiciona borda usando classe do Bootstrap */
+        }
+
+        /* Estilos adicionais para melhorar a aparência do pop-up */
+        .popup p {
+            margin-bottom: 15px;
+        }
+
+        .popup button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .popup button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="image-container">
+            <img src="{% static 'trata_rpl/cindacta4.png' %}" alt="Imagem" width="150">
+        </div>
+        <h1 class="title">Tratamento Automatizado de RPL</h1>
+        <div class="form-container">
+            <form action="{% url 'upload_file' page_template='cindacta4.html' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <input type="file" name="file" accept=".txt" required>
+                </div>                
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">Tratar RPL</button>
+                </div>
+            </form>
+        </div>
+        <div class="text-container">
+            <ol style="text-align: left;">
+                <li>Faça o download do arquivo RPL referente à sua FIR no Portal do CGNA clicando <a href="https://portal.cgna.intraer/sistemas/rpl" class="btn btn-danger" style="color: black;">AQUI</a></li>
+                <li>Extraia o arquivo compactado .txt</li>
+                <li>Renomeie o arquivo no modelo: RPL_FIR_DATA.txt (data em que está sendo realizado o tratamento)</li>
+                <li>Selecione "Escolher arquivo" e em seguida, "Tratar RPL"</li>
+            </ol>
+        </div>
+        <div class="error-button text-center">
+            <a href="{% url 'upload_error_file' dynamic_page_template_value %}" class="btn btn-danger">Envio de ERROS</a>
+        </div>    
+    </div>
+
+    <!-- Código HTML para o pop-up -->
+    {% if popup_message %}
+        <div id="popup" class="popup">
+            <p>{{ popup_message }}</p>
+            <!-- Adicione aqui qualquer conteúdo adicional do pop-up -->
+            <button onclick="fecharPopup()">Ok</button>
+        </div>
+        <script>
+            // Função para fechar o pop-up
+            function fecharPopup() {
+                document.getElementById('popup').style.display = 'none';
+            }
+        </script>
+    {% endif %}
+
+    <div style="position: fixed; top: 10px; right: 10px;">
+        <a href="{% url 'index' %}" class="btn btn-secondary">Voltar</a>
+    </div>
+    <div style="position: fixed; bottom: 10px; right: 10px; color: #777;">Desenvolvido pela TIOP - CINDACTA III</div>
+
+    <!-- Scripts do Bootstrap e jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath

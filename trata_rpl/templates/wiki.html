@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+    {%load static%}
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Procedimento RPL - WIKI</title>
+        <!-- Favicon-->
+        <link rel="icon" href="{% static 'trata_rpl/aircraft.ico' %}" type="image/x-icon"> 
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+
+    </head>
+
+    <body>
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar-->
+            <div class="border-end bg-white" id="sidebar-wrapper">                
+                <div class="sidebar-heading border-bottom bg-light">Tópicos</div>
+                <div class="list-group list-group-flush">
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#procedimento1">1 - Download do Arquivo</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#procedimento2">2 - Processamento do Arquivo</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#procedimento3">3 - Inserção no SAGITARIO</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#procedimento4">4 - Correção dos Erros</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#procedimento5">5 - Notificação ao Supervisor</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#procedimento6">6 - Difusão</a>
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="#procedimento7">7 - Agendamento</a>
+                </div>
+            </div>
+            <!-- Page content wrapper-->
+            <div id="page-content-wrapper">
+                <!-- Top navigation-->
+                <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                    <div class="container-fluid">
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                                <li class="nav-item active"><a class="nav-link" href="{% url 'index' %}">Voltar</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Download PDF</a>
+                                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" href="{% static 'trata_rpl/ProcedimentoRPL_2024.pdf' %}" download="ProcedimentoRPL_2024.pdf">Baixar Procedimento PDF</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <!-- Page content-->
+                <div class="container-fluid">
+                    <h1 class="mt-4">Procedimento RPL - CINDACTA III</h1>
+                        <p>
+                            <div id="procedimento1">
+                                <h2>1 - Download do Arquivo de RPL no Portal CGNA – via INTRAER</h2>
+                                    <!-- Conteúdo do procedimento 1 -->
+                                    <p>
+                                        <ul class = "lista-limited">
+                                            <li>                                    
+                                                Acessar o <a href="https://portal.cgna.intraer/sistemas/rpl" class="link" target="_blank">Portal do CGNA</a>                                    
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>
+                                                </br></br>
+                                            <li>
+                                                Identificar o RPL FUTURO conforme imagem abaixo:
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                                </br></br>
+                                            </li>
+                                                <figure class="figure">
+                                                    <img src="{% static 'trata_rpl/cgna.png' %}" class="figure-img img-fluid rounded" alt="Portal CGNA">
+                                                    <figcaption class="figure-caption text-center">Portal CGNA</figcaption>
+                                                </figure>                                               
+                                                </br></br>
+                                            <li>
+                                                O RPL futuro estará do lado esquerdo, na cor verde. No título, está a data de validade do RPL.
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>
+                                                </br></br>
+                                            <li>
+                                                Conferir se a data corresponde ao RPL desejado e clicar em "BDR"
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>
+                                                </br></br>
+                                            <li>
+                                                Clicar em <span style="text-decoration:underline">CPD ACC RECIFE</span>
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>   
+                                                </br></br>
+                                            <li>
+                                                Efetuar o download do arquivo <span style="color:red">RPLSBRE.zip</span>  para o diretório de sua preferência
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>
+                                                </br></br>
+                                                <p>
+                                                    <i>Observe que o arquivo baixado está compactado. Será necessário descompactar o arquivo .txt que será utilizado daqui em diante. </i>
+                                                </p>     
+                                        </ul>
+                                    </p>
+                            </div>
+                            <div id="procedimento2">
+                                <h2>2 – Processamento do arquivo RPL</h2>
+                                    <!-- Conteúdo do procedimento 2 -->
+                                    <p>
+                                        <ul class = "lista-limited">
+                                            <li>Descompactar o arquivo RPLSBRE.zip e renomear o arquivo extraído no padrão abaixo:
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>                                
+                                            </li>  
+                                                </br></br>                                                              
+                                                    <button style = "margin-left: 25%" type = "button" class="btn btn-outline-dark" data-toggle="tooltip" data-placement="down" title="RPL_SBRE_301123.txt"><b>
+                                                    RPL_FIR_DATA.txt</b></button>
+                                                        <p style = "margin-left: 23%">
+                                                            <i>Passe o mouse para um exemplo</i>
+                                                        </p>                                
+                                                </br></br>
+                                                        <p>
+                                                            <i>A data deverá ser a data de <b>ATIVAÇÃO</b> do RPL. O formato do nome do arquivo é essencial para o correto funcionamento da aplicação e para identificação eficiente da data de validade do RPL.</i>
+                                                        </p>
+                                                </br></br>
+                                            <li>Acessar o <a href="https://rpl.tiop.cindacta3.intraer" class="btn btn-primary" target=".blank">Tratamento de RPL</a>
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                                </br></br></br>
+                                            </li>
+                                            <li>
+                                                Selecionar <u>CINDACTA III</u>
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>
+                                                </br></br>
+                                            <li>
+                                                Clicar em <u>Escolher Arquivo</u>, e escolher o arquivo recém extraído e renomeado. <u>ATENÇÃO</u> para não selecionar um RPL anterior.
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>
+                                                </br></br>
+                                            <li>
+                                                Clicar em <u>Tratar RPL</u>
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>
+                                            <li>
+                                                A aplicação irá retornar uma tela semelhante à imagem abaixo:
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>
+                                            </li>                      
+                                                </br></br>    
+                                                <figure class="figure">
+                                                    <img src="{% static 'trata_rpl/return_app.png' %}" class="figure-img img-fluid rounded" alt="Sucesso no Tratamento">
+                                                    <figcaption class="figure-caption text-center">Tratamento Realizado na Aplicação</figcaption>
+                                                </figure>                                               
+                                                </br>                                                                  
+                                            <li>                                                
+                                                Importante: Verifique a data que aparece no início das informações, se confere com a data de início do RPL que está sendo tratado. Essa data é extraída diretamente do arquivo utilizado. Caso a data exibida seja <u>anterior</u> à data do tratamento, o RPL está incorreto.                                                
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>                                                
+                                            </li>
+                                                </br>   
+                                            <li>                                                
+                                                Ficarão disponíveis 4 arquivos para Download:
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>        
+                                                    <ol>
+                                                        <u>Arquivo RPLS CORRIGIDOS:</u>
+                                                        <ol>
+                                                            Arquivo que deverá ser inserido no SAGITARIO, contém a listagem de RPLs pré-tratados pela Aplicação.
+                                                        </ol>                                                         
+                                                    </ol>
+                                                    <ol>
+                                                        <u>Arquivo RPLS REMOVIDOS:</u>
+                                                        <ol>
+                                                            Arquivo com a listagem de todos os RPLs removidos por algum acordo operacional vigente na aplicação.
+                                                        </ol>                                                         
+                                                    </ol>
+                                                    <ol>
+                                                        <u>Arquivo de ESTATÍSTICAS:</u>
+                                                        <ol>
+                                                            Arquivo que contém um breve resumo das regras utilizadas pela aplicação e a quantidade de planos que foram submetidos a cada regra.
+                                                        </ol>                                                         
+                                                    </ol>
+                                                    <ol>
+                                                        <u>Arquivo DETALHADO:</u>
+                                                        <ol>
+                                                            Arquivo que exibe os indicativos e a quantidade respectiva dos planos que foram submetidos a cada regra da aplicação.
+                                                        </ol>                                                         
+                                                    </ol>                   
+                                            </li>
+                                                </br>
+                                            <li>
+                                                Efetuar o download do Arquivo Corrigido e inserir num PenDrive
+                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>  
+                                            </li>
+                                                </br>
+                                        </ul>
+                                    </p>
+                            </div>
+                            <div id="procedimento3">
+                                <h2>3 – Inserção no SAGITARIO</h2>
+                                    <!-- Conteúdo do procedimento 3 -->
+                                    <p>
+                                        <div style="display: flex; flex-wrap: wrap; max-width: 100%;">
+                                            <div style="max-width: 50%;">
+                                                <ul style="font-weight:bold;">
+                                                    <li>
+                                                        Na posição <u>PLJ</u> cuja versão de software é igual a da cadeia operacional, inserir o PenDrive numa porta USB.
+                                                    </li></br>
+                                                    <li>
+                                                        Abrir um terminal na posição PLJ
+                                                        <ol>
+                                                            <li>Minimizar as Janelas Abertas</li></br>
+                                                            <li>Clicar em F1 no teclado</li></br>
+                                                            <li>Selecionar 1.XTerm no menu</li></br>
+                                                            <li>Digitar o comando para obter privilégios de ROOT:
+                                                                <ol>
+                                                                    <i>sudo su</i>
+                                                                </ol></br>
+                                                            </li>
+                                                            <li>Digitar o comando para verificar as partições:
+                                                                <ol>
+                                                                    <i>lsblk</i>
+                                                                </ol></br>
+                                                            </li>
+                                                            <li>Verifique o dispositivo na lista, geralmente o pendrive será nomeado de /dev/sdb1, /dev/sdc1, /dev/sdd1 e assim por diante. Digite o comando para montar o pendrive num diretório da máquina:</br>
+                                                                <ol>
+                                                                    <i>mount /dev/sdd1 /mnt</i>
+                                                                </ol></br>
+                                                            </li>
+                                                            <li>Repita o comando para verificar as partições:
+                                                                <ol>
+                                                                    <i>lsblk</i></br>
+                                                                </ol></br>
+                                                            </li>
+                                                            <li>Verifique se o diretório <u>/mnt</u> aparece ao lado do dispositivo do pendrive, indicando que o pendrive está montado naquele diretório e pode ser acessado.
+                                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>  
+                                                            </li></br>
+                                                        </ol>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <figure class="figure" style="max-width: 50%; margin-top: 5%;">
+                                                <img src="{% static 'trata_rpl/xterm.png' %}" class="figure-img img-fluid rounded" alt="Xterm">
+                                                <figcaption class="figure-caption text-center">Xterm</figcaption>
+                                            </figure>
+                                        </div>
+                                        <div style="display: flex; flex-wrap: wrap; max-width: 100%;">
+                                            <div style="max-width: 50%;">
+                                                <ul style="font-weight:bold;">
+                                                    <li>
+                                                        Abrir a aplicação <u>GBDS</u>                                                    
+                                                        <ol>
+                                                            <li>Minimizar as Janelas Abertas</li>
+                                                            <li>Clicar em qualquer área da tela</li>
+                                                            <li>Selecionar 1.GBDS no menu</li>
+                                                            <li>Digitar a senha para o <u>GBDS</u>: (obs.:letras minúsculas)
+                                                                <ol>
+                                                                    <i>gbds</i> 
+                                                                </ol></br>
+                                                            </li>
+                                                            <li>Digitar as credenciais do usuário cadastradas no SAGITARIO</li>
+                                                            <li>Selecionar a versão da Base de Dados em vigor na CADEIA OPERACIONAL e clicar em <u>ABRIR</u></li>
+                                                            <li>No menu lateral esquedo, selecione <u>Tratamento de RPL</u> e clique em <u>Novo</u></li>
+                                                            <li>No topo da tela, no campo Arquivo, digitar o nome do novo RPL. Em caso de dúvida, conferir com o
+                                                                Supervisor Técnico qual o próximo RPL da sequência.</li>
+                                                            <li>Clicar em <u>Salvar</u>, na tela de confirmação clicar em <u>Sim</u>
+                                                            <li>Clicar no RPL criado, e em seguida clicar em <u>Alterar</u></li>
+                                                            <li>No campo Importar Dados, selecione a opção <u>Substituir</u> e clique em <u>Abrir Arquivo</u></li>
+                                                            </br></br>
+                                                            <li>Será aberta uma caixa para que selecione o arquivo que deseja importar. Esse arquivo será o arquivo do RPL CORRIGIDO que está localizado no pendrive</li>
+                                                            <li>No campo do nome do arquivo digite:</li>                                                            
+                                                                <ol>
+                                                                    <i>/mnt</i>
+                                                                </ol></br>
+                                                            </li>                                                            
+                                                            <li>Pressione Enter, a caixa irá exibir o conteúdo do pendrive. Selecione o arquivo RPL CORRIGIDO correspondente e clique em <u>Abrir</u>, em seguida, na caixa Importar Dados, clique em <u>Importar</u></li>
+
+                                                            <li>Verifique se o diretório <u>/mnt</u> aparece ao lado do dispositivo do pendrive, indicando que o pendrive está montado naquele diretório e pode ser acessado.
+                                                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleButton(this)">A fazer</button>  
+                                                            </li>
+                                                        </ol>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <figure class="figure" style="max-width: 50%; margin-left: 10%;" >
+                                                <img src="{% static 'trata_rpl/gbds1.png' %}" class="figure-img img-fluid rounded" alt="GBDS1">
+                                                <figcaption class="figure-caption text-center">Tratamento de RPL - GBDS</figcaption>
+                                            </figure>                                                                                     
+                                            <figure class="figure" style="max-width: 50%; margin-left: 10%;" >
+                                                <img src="{% static 'trata_rpl/importdata.png' %}" class="figure-img img-fluid rounded" alt="Importação">
+                                                <figcaption class="figure-caption text-center">Caixa de Importação de Dados</figcaption>
+                                            </figure>
+                                        </div>
+                                    </p>
+                    </div><div id="procedimento4">
+                        <h2>4 – Correção de Erros no RPL</h2>
+                        <!-- Conteúdo do procedimento 2 -->
+                        <p>O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.</p>
+                    </div><div id="procedimento5">
+                        <h2>5 – Notificação ao Supervisor Técnico</h2>
+                        <!-- Conteúdo do procedimento 2 -->
+                        <p>O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.</p>
+                    </div><div id="procedimento6">
+                        <h2>6 – Difusão do RPL no SAGITARIO</h2>
+                        <!-- Conteúdo do procedimento 2 -->
+                        <p>O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.</p>
+                    </div><div id="procedimento7">
+                        <h2>7 – Agendamento de RPL futuro</h2>
+                        <!-- Conteúdo do procedimento 2 -->
+                        <p>O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+                            Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+                            
+                            A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+                            
+                            Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.</p>
+                    </div>
+                    </p>
+                    <p>
+                        O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+
+A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+
+Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.O sol se pôs no horizonte distante, tingindo o céu de tons dourados e laranjas. As sombras se estendiam pelo campo, enquanto a brisa suave dançava entre as árvores. No silêncio da noite, os grilos começaram sua sinfonia, preenchendo o ar com seus sons vibrantes.
+
+Um rio serpenteava pelas colinas, refletindo o brilho prateado da lua cheia. À medida que a noite avançava, estrelas pontilhavam o céu escuro, criando um espetáculo de luzes cintilantes. Uma coruja solitária ecoava seu chamado na floresta adormecida.
+
+A cidade ao longe ganhava vida com suas luzes coloridas, contrastando com a tranquilidade rural. Nas ruas estreitas, pessoas se moviam, cada uma com sua história e destino. Enquanto isso, no centro, uma praça vibrante pulsava com música e risos.
+
+Entre montanhas majestosas, um riacho cristalino corria, alimentando a vegetação exuberante. As copas das árvores sussurravam segredos antigos enquanto a noite se desenrolava, revelando um mundo de mistérios e maravilhas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            });
+            function toggleButton(button) {
+        if (button.textContent === 'A fazer') {
+            button.textContent = 'Feito!';
+            button.classList.remove('btn-outline-primary');
+            button.classList.add('btn-success','text-white');
+        } else {
+            button.textContent = 'A fazer';
+            button.classList.remove('btn-success','text-white');
+            button.classList.add('btn-outline-primary');
+        }
+    }
+        </script>
+        
+        
+        
+        
+        
+       <!--  <script src="{% static 'js/scripts.js' %}"></script> -->
+
+    </body>
+</html>

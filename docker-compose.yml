@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  django_web:
+    build: .
+    ports:
+      - "8000:8000"  
+    container_name: tratarpl
+    entrypoint: sh -c "python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - /tiop/dados-containers/tratarpl:/opt/app/uploads
+    image: tratador_rpl:3.8
+    

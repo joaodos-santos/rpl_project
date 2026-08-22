@@ -1,0 +1,19 @@
+
+# Ambientes Virtuais
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+media/
+static/
+
+# Docker e senhas
+.env
+
+# Arquivos de log do sistema
+*.log

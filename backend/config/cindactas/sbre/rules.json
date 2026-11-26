@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "fir": "SBRE",
+  "exclusions": [
+    {
+      "id": "SBRE-EXC-02",
+      "order": 2,
+      "enabled": true,
+      "description": "ADEP SBVT com saída fora da jurisdição do ACCRE: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBVT" },
+          {
+            "field": "ades",
+            "op": "in",
+            "values": [
+              "SBCT", "SBCP", "SBBE", "SBEG", "SBFL", "SBGL", "SBGR", "SBIP",
+              "SBMK", "SBKP", "SBPA", "SBRJ", "SBRP", "SBSP", "SBSR", "SBUL", "SBNF"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SBRE-EXC-03",
+      "order": 3,
+      "enabled": true,
+      "description": "ADEP SBTE com saída fora da jurisdição do ACCRE: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBTE" },
+          { "field": "ades", "op": "in", "values": ["SBBE", "SBEG", "SBSL", "SBMQ"] }
+        ]
+      }
+    },
+    {
+      "id": "SBRE-EXC-04",
+      "order": 4,
+      "enabled": true,
+      "description": "Possui o fixo OPMIG, obsoleto: ",
+      "conditions": {
+        "all": [
+          { "field": "route", "op": "contains", "value": "OPMIG" }
+        ]
+      }
+    },
+    {
+      "id": "SBRE-EXC-05",
+      "order": 5,
+      "enabled": true,
+      "description": "ADEP SBGV com saída fora da jurisdição do ACCRE: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBGV" }
+        ]
+      }
+    }
+  ],
+  "modifications": [
+    {
+      "id": "SBRE-MOD-01",
+      "order": 1,
+      "enabled": true,
+      "description": "Em ADEP SBVC e ORAPA na rota, substitui ORAPA por coordenada -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBVC" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "ORAPA", "tokens": ["1435S04030W"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-02",
+      "order": 2,
+      "enabled": true,
+      "description": "Em ADEP SBJU e EDVAR na rota, substitui EDVAR por coordenada -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBJU" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "EDVAR", "tokens": ["0628S03914W"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-03",
+      "order": 3,
+      "enabled": true,
+      "description": "Em ADEP SWKQ e ILNOT na rota, substitui ILNOT por coordenada -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SWKQ" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "ILNOT", "tokens": ["0757S03608W", "DCT"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-04",
+      "order": 4,
+      "enabled": true,
+      "description": "Em ADEP SBPS e OPTEB na rota, insere coordenada antes de OPTEB -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBPS" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "OPTEB",
+          "tokens": ["1758S04210W", "DCT"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-05",
+      "order": 5,
+      "enabled": true,
+      "description": "Em ADEP SBIL e OPTEB na rota, insere coordenada antes de OPTEB -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBIL" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "OPTEB",
+          "tokens": ["1724S04158W", "DCT"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-06",
+      "order": 6,
+      "enabled": true,
+      "description": "Em ADEP SNAB e ADES SBRF, MODIFICA ROTA -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SNAB" },
+          { "field": "ades", "op": "equals", "value": "SBRF" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "set_route_keep_speed_level",
+          "tokens": ["DCT", "0737S04004W/N0155F090", "IFR", "DCT", "0740S03752W", "DCT", "0742S03602W", "DCT"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-07",
+      "order": 7,
+      "enabled": true,
+      "description": "Em ADEP SNTO e ADES SBCF, insere coordenada antes de ATIMI -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SNTO" },
+          { "field": "ades", "op": "equals", "value": "SBCF" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "ATIMI",
+          "tokens": ["1830S04221W", "DCT"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-08",
+      "order": 8,
+      "enabled": true,
+      "description": "Em ADEP SBFZ e ADES SBGL, insere fixo na aerovia -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBFZ" },
+          { "field": "ades", "op": "equals", "value": "SBGL" },
+          { "field": "route", "op": "contains", "value": "KALUK" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "KALUK",
+          "tokens": ["DAPSI"],
+          "avoidDuplicate": true
+        },
+        {
+          "type": "remove_eet",
+          "value": "SBBS"
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-09",
+      "order": 9,
+      "enabled": true,
+      "description": "Em ADEP SBJU e OGTID na rota, substitui OGTID por coordenada -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBJU" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "OGTID", "tokens": ["0823S03948W"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-10",
+      "order": 10,
+      "enabled": true,
+      "description": "Em ADEP SBPS e ADES SBGR, insere coordenada antes de REDAD -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBPS" },
+          { "field": "ades", "op": "equals", "value": "SBGR" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "REDAD",
+          "tokens": ["1844S04226W", "DCT"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-11",
+      "order": 11,
+      "enabled": true,
+      "description": "Em ADEP SBSV e ADES SBSL, substitui MICRO por coordenada na rota -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBSV" },
+          { "field": "ades", "op": "equals", "value": "SBSL" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "MICRO", "tokens": ["0442S04323W"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-12",
+      "order": 12,
+      "enabled": true,
+      "description": "Em ADEP SBTE e MOSNI na rota, substitui MOSNI por coordenada -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBTE" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "MOSNI", "tokens": ["0533S04136W"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-13",
+      "order": 13,
+      "enabled": true,
+      "description": "Em ADEP SBSV e VUGOK na rota, substitui VUGOK por coordenada -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBSV" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "VUGOK", "tokens": ["1406S04048W"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-14",
+      "order": 14,
+      "enabled": true,
+      "description": "Em ADEP SBPS e ADES SBBR, substitui rota -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBPS" },
+          { "field": "ades", "op": "equals", "value": "SBBR" },
+          { "field": "route", "op": "contains", "value": "ULVOX" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "set_route_keep_speed_level",
+          "tokens": ["DCT", "1650S04159W", "DCT", "1711S04558W", "DCT"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-15",
+      "order": 15,
+      "enabled": true,
+      "description": "Em ADEP SBFZ e ADES SBSV, insere rota complementando aerovia -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBFZ" },
+          { "field": "ades", "op": "equals", "value": "SBSV" },
+          { "field": "route", "op": "token_at", "index": 1, "value": "UZ19" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "set_route_keep_speed_level",
+          "tokens": ["UGEPO", "UZ19", "FROTI", "DCT"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-16",
+      "order": 16,
+      "enabled": true,
+      "description": "Em ADEP SBVT e ADES SBCF, insere dois fixos de entrada na aerovia Z73 -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBVT" },
+          { "field": "ades", "op": "equals", "value": "SBCF" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "Z73",
+          "tokens": ["NIKSU", "OPLOX"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-17",
+      "order": 17,
+      "enabled": true,
+      "description": "Em ADEP SNLN e ADES SBCF, insere fixo de saída da FIR -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SNLN" },
+          { "field": "ades", "op": "equals", "value": "SBCF" },
+          { "field": "route", "op": "not_contains", "value": "NIMBI" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_after_token",
+          "target": "IFR",
+          "tokens": ["DCT", "NIMBI"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-18",
+      "order": 18,
+      "enabled": true,
+      "description": "Em ADEP SNTO e ADES SBCF, insere fixo de saída da FIR -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SNTO" },
+          { "field": "ades", "op": "equals", "value": "SBCF" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "ARUDI",
+          "tokens": ["EDPIG", "DCT"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-19",
+      "order": 19,
+      "enabled": true,
+      "description": "Quando a rota for: UN857 MOLSU, insere fixo de entrada na aerovia e saída da FIR -> ",
+      "conditions": {
+        "all": [
+          { "field": "route", "op": "sequence", "values": ["UN857", "MOLSU"] }
+        ]
+      },
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["SATBU", "UN857", "MOLSU"],
+          "tokens": ["SATBU", "UN857", "DOGSU", "MOLSU"],
+          "stopIfApplied": true
+        },
+        {
+          "type": "replace_sequence",
+          "sequence": ["UN857", "MOLSU"],
+          "tokens": ["XUVUD", "UN857", "DOGSU", "MOLSU"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-20",
+      "order": 20,
+      "enabled": true,
+      "description": "Quando a rota for: DABAD UPUVI UZ59 VADOP, insere fixo de entrada na aerovia e saída da FIR -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["DABAD", "UPUVI", "UZ59", "VADOP"],
+          "tokens": ["DABAD", "SARNU", "UZ59", "UPUVI", "VADOP"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-21",
+      "order": 21,
+      "enabled": true,
+      "description": "Quando a rota for: NANDU IROBI, insere ALETA entre estes fixos -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["NANDU", "IROBI"],
+          "tokens": ["NANDU", "ALETA", "IROBI"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-22",
+      "order": 22,
+      "enabled": true,
+      "description": "Em ADEP SBVC e ADES SBSV quando a rota for: UBLEK EDNOB, substitui UBLEK por UBLUP na rota -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBVC" },
+          { "field": "ades", "op": "equals", "value": "SBSV" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["UBLEK", "EDNOB"],
+          "tokens": ["UBLUP", "EDNOB"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-23",
+      "order": 23,
+      "enabled": true,
+      "description": "Em ADEP SBRF e ADES SNAB quando a rota tiver NEUMA, substitui por IROSI -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBRF" },
+          { "field": "ades", "op": "equals", "value": "SNAB" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "NEUMA", "tokens": ["IROSI"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-24",
+      "order": 24,
+      "enabled": true,
+      "description": "Em ADEP SBSV e ADES SBSL quando a rota começar por BOGUT, substitui rota por BOGUT PTL TNA SLI -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBSV" },
+          { "field": "ades", "op": "equals", "value": "SBSL" },
+          { "field": "route", "op": "token_at", "index": 1, "value": "BOGUT" }
+        ]
+      },
+      "actions": [
+        { "type": "set_route_keep_speed_level", "tokens": ["BOGUT", "PTL", "TNA", "SLI"] }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-25",
+      "order": 25,
+      "enabled": true,
+      "description": "Em ADEP SBPS e ADES SBRJ quando a rota tiver EDPOX OPVIG, insere fixo ENTUM entre estes fixos -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBPS" },
+          { "field": "ades", "op": "equals", "value": "SBRJ" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["EDPOX", "OPVIG"],
+          "tokens": ["EDPOX", "ENTUM", "OPVIG"]
+        }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-26",
+      "order": 26,
+      "enabled": true,
+      "description": "Em ADEP SBVC e ADES SBSV quando a rota tiver IMBIN, remove IMBIN e adiciona ATEXO no final da rota -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBVC" },
+          { "field": "ades", "op": "equals", "value": "SBSV" },
+          { "field": "route", "op": "contains", "value": "IMBIN" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "IMBIN" },
+        { "type": "append_tokens", "tokens": ["ATEXO"], "avoidDuplicate": true }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-27",
+      "order": 27,
+      "enabled": true,
+      "description": "Em ADEP SBJU e ADES SBFZ, remove USVAD -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBJU" },
+          { "field": "ades", "op": "equals", "value": "SBFZ" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "USVAD" }
+      ]
+    },
+    {
+      "id": "SBRE-MOD-28",
+      "order": 28,
+      "enabled": true,
+      "description": "Em ADEP SBRF e ADES SBBE adiciona TNA entre MUMAG e PAPEL -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBRF" },
+          { "field": "ades", "op": "equals", "value": "SBBE" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["MUMAG", "PAPEL"],
+          "tokens": ["MUMAG", "TNA", "PAPEL"]
+        }
+      ]
+    }
+  ]
+}

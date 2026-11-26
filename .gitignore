@@ -1,0 +1,7 @@
+uploads/
+projeto-antigo/
+frontend/node_modules/
+frontend/dist/
+backend/rpl-server
+*.log
+.DS_Store

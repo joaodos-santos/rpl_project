@@ -1,0 +1,653 @@
+{
+  "version": 1,
+  "fir": "SBCW",
+  "exclusions": [
+    {
+      "id": "SBCW-EXC-01",
+      "order": 1,
+      "enabled": true,
+      "description": "Contém GERTU na rota: ",
+      "conditions": {
+        "all": [
+          { "field": "route", "op": "regex", "value": "GERTU.*" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-02",
+      "order": 2,
+      "enabled": true,
+      "description": "Contém UKBEV na rota: ",
+      "conditions": {
+        "all": [
+          { "field": "route", "op": "regex", "value": "UKBEV.*" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-03",
+      "order": 3,
+      "enabled": true,
+      "description": "Contém VUMEV na rota: ",
+      "conditions": {
+        "all": [
+          { "field": "route", "op": "regex", "value": "VUMEV.*" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-04",
+      "order": 4,
+      "enabled": true,
+      "description": "Decola de SBCF pela UZ21: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCF" },
+          { "field": "route", "op": "contains", "value": "UZ21" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-05",
+      "order": 5,
+      "enabled": true,
+      "description": "Decola de SBCF para SBSP, SBFZ ou SBFI: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCF" },
+          { "field": "ades", "op": "in", "values": ["SBSP", "SBFZ", "SBFI"] }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-06",
+      "order": 6,
+      "enabled": true,
+      "description": "Decola de SBKP para SBSR, SBPS, SBML, SBAU, SBUL ou SBAE: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBKP" },
+          { "field": "ades", "op": "in", "values": ["SBSR", "SBPS", "SBML", "SBAU", "SBAE", "SBUL"] }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-07",
+      "order": 7,
+      "enabled": true,
+      "description": "Decola de SBSP para SBJP, SBSG, SBIP, SBRF, SBCF, SBFZ, SBGR, SBMK ou SBAR: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBSP" },
+          { "field": "ades", "op": "in", "values": ["SBJP", "SBCF", "SBFZ", "SBRF", "SBIP", "SBAR", "SBSG", "SBGR", "SBMK"] }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-08",
+      "order": 8,
+      "enabled": true,
+      "description": "Decola de SBGO para SBGR: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBGO" },
+          { "field": "ades", "op": "equals", "value": "SBGR" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-09",
+      "order": 9,
+      "enabled": true,
+      "description": "Decola de SBRP para SBRJ: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBRP" },
+          { "field": "ades", "op": "equals", "value": "SBRJ" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-10",
+      "order": 10,
+      "enabled": true,
+      "description": "Decola de SBGR para SBRF, SBJE, SBMK, SBCF, SBJU, SBFZ, SBTE, SBPL: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBGR" },
+          { "field": "ades", "op": "in", "values": ["SBRF", "SBJE", "SBMK", "SBCF", "SBJU", "SBFZ", "SBTE", "SBPL"] }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-11",
+      "order": 11,
+      "enabled": true,
+      "description": "Decola de SBBR para SBSP, SBSG: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBBR" },
+          { "field": "ades", "op": "in", "values": ["SBSP", "SBSG"] }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-12",
+      "order": 12,
+      "enabled": true,
+      "description": "Decola de SBGO, SBUL ou SBSR para SBSP: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "in", "values": ["SBGO", "SBSR", "SBUL"] },
+          { "field": "ades", "op": "equals", "value": "SBSP" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-13",
+      "order": 13,
+      "enabled": true,
+      "description": "Decola de SBPS para SBPA: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBPS" },
+          { "field": "ades", "op": "equals", "value": "SBPA" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-14",
+      "order": 14,
+      "enabled": true,
+      "description": "Decola de SBCY para SBCG: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCY" },
+          { "field": "ades", "op": "equals", "value": "SBCG" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-15",
+      "order": 15,
+      "enabled": true,
+      "description": "Decola de SBCA para SBSP: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCA" },
+          { "field": "ades", "op": "equals", "value": "SBSP" }
+        ]
+      }
+    },
+    {
+      "id": "SBCW-EXC-16",
+      "order": 16,
+      "enabled": true,
+      "description": "Decola de SBAU para SBSP: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBAU" },
+          { "field": "ades", "op": "equals", "value": "SBSP" }
+        ]
+      }
+    }
+  ],
+  "modifications": [
+    {
+      "id": "SBCW-MOD-01",
+      "order": 1,
+      "enabled": true,
+      "description": "Insere ESILO caso possua na rota UZ65, antes de EDMOX ou ANSOK -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["UZ65", "EDMOX"],
+          "tokens": ["UZ65", "ESILO", "EDMOX"]
+        },
+        {
+          "type": "replace_sequence",
+          "sequence": ["UZ65", "ANSOK"],
+          "tokens": ["UZ65", "ESILO", "ANSOK"]
+        }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-02",
+      "order": 2,
+      "enabled": true,
+      "description": "Em ADEP SBNM, substitui MOXAP por KEKAR -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBNM" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "MOXAP", "tokens": ["KEKAR"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-03",
+      "order": 3,
+      "enabled": true,
+      "description": "Em ADEP SBCG via UZ42, substitui ZARES por NEVKU e remove EET/SBCW -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCG" },
+          { "field": "route", "op": "contains", "value": "UZ42" },
+          { "field": "route", "op": "contains", "value": "ZARES" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "ZARES", "tokens": ["NEVKU"] },
+        { "type": "remove_eet", "value": "SBCW" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-04",
+      "order": 4,
+      "enabled": true,
+      "description": "Caso LOKAR na rota, inserir coordenada antes -> ",
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "LOKAR",
+          "tokens": ["2253S04815W", "DCT"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-05",
+      "order": 5,
+      "enabled": true,
+      "description": "Em ADEP SBKP e ADES SBTG remove OBLUG -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBKP" },
+          { "field": "ades", "op": "equals", "value": "SBTG" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "OBLUG" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-06",
+      "order": 6,
+      "enabled": true,
+      "description": "Em ADEP SBCG e ADES SBCY, se ROTA contém UZ63 remove UZ63 -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCG" },
+          { "field": "ades", "op": "equals", "value": "SBCY" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "UZ63" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-07",
+      "order": 7,
+      "enabled": true,
+      "description": "Em ADEP SBGL e ADES SBRF, substitui EET/SBBS único por EET/SBRE0022 -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBGL" },
+          { "field": "ades", "op": "equals", "value": "SBRF" },
+          { "field": "eet", "op": "length_eq", "intValue": 1 },
+          { "field": "eet", "op": "token_at", "index": 0, "value": "SBBS" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "value": "SBBS" },
+        { "type": "insert_eet", "location": "SBRE", "elapsed": "0022" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-08",
+      "order": 8,
+      "enabled": true,
+      "description": "Em ADEP SBDN e ADES SBSP, remove o EET/SBCW -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBDN" },
+          { "field": "ades", "op": "equals", "value": "SBSP" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "value": "SBCW" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-09",
+      "order": 9,
+      "enabled": true,
+      "description": "Em ADEP SBGL e ADES SBRF, remove o EET/SBBS -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBGL" },
+          { "field": "ades", "op": "equals", "value": "SBRF" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "value": "SBBS" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-10",
+      "order": 10,
+      "enabled": true,
+      "description": "Em ADEP SBLO e ADES SBPS com AKTIT na rota, insere ESILO após UZ65 -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBLO" },
+          { "field": "ades", "op": "equals", "value": "SBPS" },
+          { "field": "route", "op": "contains", "value": "AKTIT" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_after_token",
+          "target": "UZ65",
+          "tokens": ["ESILO"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-11",
+      "order": 11,
+      "enabled": true,
+      "description": "Em ADEP SBCX e ADES SBFL remove ITBAX -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCX" },
+          { "field": "ades", "op": "equals", "value": "SBFL" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "ITBAX" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-12",
+      "order": 12,
+      "enabled": true,
+      "description": "Em ADEP SBFI e ADES SBMO modifica rota e estimados -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBFI" },
+          { "field": "ades", "op": "equals", "value": "SBMO" }
+        ]
+      },
+      "actions": [
+        { "type": "set_route_keep_speed_level", "tokens": ["OPORU", "ESILO", "ANSOK"] },
+        { "type": "remove_eet", "values": ["SARR", "SBCW"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-13",
+      "order": 13,
+      "enabled": true,
+      "description": "Em ADEP SBRJ e ADES SBRP com UTPIN na rota, substitui por XONOK -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBRJ" },
+          { "field": "ades", "op": "equals", "value": "SBRP" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "UTPIN", "tokens": ["XONOK"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-14",
+      "order": 14,
+      "enabled": true,
+      "description": "Em ADEP SBSP e ADES SBFI modifica estimados -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBSP" },
+          { "field": "ades", "op": "equals", "value": "SBFI" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "value": "SBCW" },
+        { "type": "insert_eet", "location": "SBCW", "elapsed": "0100" },
+        { "type": "remove_eet", "value": "SGFA" },
+        { "type": "insert_eet", "location": "SGFA", "elapsed": "0106" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-15",
+      "order": 15,
+      "enabled": true,
+      "description": "Em ADEP SBCG e ADES SBGO e rota inicia por UM544 insere CREMA -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCG" },
+          { "field": "ades", "op": "equals", "value": "SBGO" },
+          { "field": "route", "op": "token_at", "index": 1, "value": "UM544" }
+        ]
+      },
+      "actions": [
+        { "type": "insert_at_index", "index": 1, "tokens": ["CREMA"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-16",
+      "order": 16,
+      "enabled": true,
+      "description": "Em ADEP SBCT e ADES SBFL se a rota for apenas W48, insere ARVIS e PANIR -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCT" },
+          { "field": "ades", "op": "equals", "value": "SBFL" },
+          { "field": "route", "op": "length_eq", "intValue": 2 },
+          { "field": "route", "op": "token_at", "index": 1, "value": "W48" }
+        ]
+      },
+      "actions": [
+        { "type": "insert_at_index", "index": 1, "tokens": ["ARVIS"] },
+        { "type": "append_tokens", "tokens": ["PANIR"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-17",
+      "order": 17,
+      "enabled": true,
+      "description": "Em ADES SBPA e ARPEP estiver na rota, substitui por W18 DOGPA -> ",
+      "conditions": {
+        "all": [
+          { "field": "ades", "op": "equals", "value": "SBPA" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "ARPEP", "tokens": ["W18", "DOGPA"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-18",
+      "order": 18,
+      "enabled": true,
+      "description": "Em ADES SBSP e rota contém PUMUS UTLOT, substitui este trecho por ANSOK -> ",
+      "conditions": {
+        "all": [
+          { "field": "ades", "op": "equals", "value": "SBSP" },
+          { "field": "route", "op": "contains", "value": "PUMUS" },
+          { "field": "route", "op": "contains", "value": "UTLOT" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "PUMUS", "tokens": ["ANSOK"] },
+        { "type": "remove_token", "target": "UTLOT" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-19",
+      "order": 19,
+      "enabled": true,
+      "description": "Em ADEP SBSM e ADES SBFL se a rota contém TOPIL, remove TOPIL -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBSM" },
+          { "field": "ades", "op": "equals", "value": "SBFL" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "TOPIL" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-20",
+      "order": 20,
+      "enabled": true,
+      "description": "Em ADEP SBFL e ADES SBPK se a rota contém A309, insere ARVUS antes de A309 -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBFL" },
+          { "field": "ades", "op": "equals", "value": "SBPK" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "A309",
+          "tokens": ["ARVUS"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-21",
+      "order": 21,
+      "enabled": true,
+      "description": "Em ADEP SBPK e ADES SBFL se a rota contém A309, insere ARVUS depois de A309 -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBPK" },
+          { "field": "ades", "op": "equals", "value": "SBFL" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "insert_after_token",
+          "target": "A309",
+          "tokens": ["ARVUS"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-22",
+      "order": 22,
+      "enabled": true,
+      "description": "Em ADEP SBNM e ADES SBFL se a rota contém MADKI, remove MADKI -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBNM" },
+          { "field": "ades", "op": "equals", "value": "SBFL" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "MADKI" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-23",
+      "order": 23,
+      "enabled": true,
+      "description": "Em ADEP SBFL e ADES SBSP se a rota contém Z47, remove Z47 -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBFL" },
+          { "field": "ades", "op": "equals", "value": "SBSP" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_token", "target": "Z47" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-24",
+      "order": 24,
+      "enabled": true,
+      "description": "Em ADEP SBCF e ADES SBJR se a rota contém IRAXO, substitui toda rota por 2015S04332W MCA 2259S04240W/N0155VFR VFR REA -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCF" },
+          { "field": "ades", "op": "equals", "value": "SBJR" },
+          { "field": "route", "op": "regex", "value": "IRAXO.*" }
+        ]
+      },
+      "actions": [
+        {
+          "type": "set_route_full",
+          "tokens": ["2015S04332W", "MCA", "2259S04240W/N0155VFR", "VFR", "REA"]
+        }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-25",
+      "order": 25,
+      "enabled": true,
+      "description": "Em ADEP SBCR e ADES SBKP se a rota contém UTLOT, substitui por PAKAT -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCR" },
+          { "field": "ades", "op": "equals", "value": "SBKP" }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "UTLOT", "tokens": ["PAKAT"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-26",
+      "order": 26,
+      "enabled": true,
+      "description": "Em ADEP SBCG e ADES SBKP ou ADES SBSP se a rota contém UTLOT, substitui por PAKAT -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCG" },
+          { "field": "ades", "op": "in", "values": ["SBKP", "SBSP"] }
+        ]
+      },
+      "actions": [
+        { "type": "replace_token", "target": "UTLOT", "tokens": ["PAKAT"] }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-27",
+      "order": 27,
+      "enabled": true,
+      "description": "Em ADEP SBGL e ADES SBSP, remove o EET/SBSP -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBGL" },
+          { "field": "ades", "op": "equals", "value": "SBSP" }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "value": "SBSP" }
+      ]
+    },
+    {
+      "id": "SBCW-MOD-28",
+      "order": 28,
+      "enabled": true,
+      "description": "Em ADEP SBFL e ADES SBCH, insere o fixo USTUN -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBFL" },
+          { "field": "ades", "op": "equals", "value": "SBCH" },
+          { "field": "route", "op": "not_contains", "value": "USTUN" }
+        ]
+      },
+      "actions": [
+        { "type": "insert_at_index", "index": 1, "tokens": ["USTUN"] }
+      ]
+    }
+  ]
+}

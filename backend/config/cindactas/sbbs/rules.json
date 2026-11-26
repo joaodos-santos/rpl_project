@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "fir": "SBBS",
+  "exclusions": [
+    {
+      "id": "SBBS-EXC-02",
+      "order": 2,
+      "enabled": true,
+      "description": "ADEP SBKP com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBKP" },
+          {
+            "field": "ades",
+            "op": "in",
+            "values": [
+              "SBVT", "SBFI", "SBDN", "SBPA", "SBJV", "SBCR", "SBNF", "SBFL", "SBCT",
+              "SBJA", "SBPG", "SBRJ", "SBMG", "SBTD", "SBCG", "SSGG", "SNCP", "SBGL",
+              "SBCX", "SBCP", "SBCH", "SBLO", "SBCA", "SBPF", "SBPP", "SBDB"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-03",
+      "order": 3,
+      "enabled": true,
+      "description": "ADEP SBSP com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBSP" },
+          {
+            "field": "ades",
+            "op": "in",
+            "values": [
+              "SBVT", "SBFI", "SBDN", "SBPA", "SBJV", "SBNF", "SBFL", "SBCT", "SBJA",
+              "SBRJ", "SBMG", "SBCG", "SBGL", "SBCX", "SBLO", "SBDB", "SBZM", "SBJR", "SSLB"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-04",
+      "order": 4,
+      "enabled": true,
+      "description": "ADEP SBGR com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBGR" },
+          {
+            "field": "ades",
+            "op": "in",
+            "values": [
+              "SBVT", "SBFI", "SBDN", "SBPA", "SBJV", "SBNF", "SBFL", "SBCT", "SBJA",
+              "SBRJ", "SBMG", "SBCG", "SBGL", "SBCX", "SBLO", "SBPF", "SBZM", "SGAS",
+              "SBCA", "SBCH", "SBNM", "SBPK"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-05",
+      "order": 5,
+      "enabled": true,
+      "description": "ADEP SBCF com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBCF" },
+          { "field": "ades", "op": "in", "values": ["SBRJ", "SBCB", "SBGL", "SBZM"] }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-06",
+      "order": 6,
+      "enabled": true,
+      "description": "ADEP SBAR com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBAR" },
+          { "field": "ades", "op": "equals", "value": "SBCF" }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-07",
+      "order": 7,
+      "enabled": true,
+      "description": "ADEP SBRD com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBRD" },
+          { "field": "ades", "op": "equals", "value": "SBKP" }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-08",
+      "order": 8,
+      "enabled": true,
+      "description": "ADEP SBFI com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBFI" },
+          { "field": "ades", "op": "equals", "value": "SBSP" }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-09",
+      "order": 9,
+      "enabled": true,
+      "description": "ADEP SBDN com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBDN" },
+          { "field": "ades", "op": "in", "values": ["SBSP", "SBGR"] }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-10",
+      "order": 10,
+      "enabled": true,
+      "description": "ADEP SBLO com saída fora da jurisdição do ACCBS: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBLO" },
+          { "field": "ades", "op": "equals", "value": "SBKP" }
+        ]
+      }
+    },
+    {
+      "id": "SBBS-EXC-11",
+      "order": 11,
+      "enabled": true,
+      "description": "ADEP SBGR/SBSP/SBKP com saída EGEVA: ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "in", "values": ["SBGR", "SBKP", "SBSP"] },
+          { "field": "route", "op": "contains", "value": "EGEVA" }
+        ]
+      }
+    }
+  ],
+  "modifications": [
+    {
+      "id": "SBBS-MOD-01",
+      "order": 1,
+      "enabled": true,
+      "description": "Substitui POSTA por NINDI -> ",
+      "actions": [
+        { "type": "replace_token", "target": "POSTA", "tokens": ["NINDI"] }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-02",
+      "order": 2,
+      "enabled": true,
+      "description": "Insere RELAB entre PANAS e UZ16 -> ",
+      "conditions": {
+        "all": [
+          { "field": "route", "op": "contains", "value": "PANAS" },
+          { "field": "route", "op": "contains", "value": "UZ16" },
+          { "field": "route", "op": "not_contains", "value": "RELAB" }
+        ]
+      },
+      "actions": [
+        { "type": "insert_before_token", "target": "UZ16", "tokens": ["RELAB"] }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-03",
+      "order": 3,
+      "enabled": true,
+      "description": "Remove o ponto MORPI da rota -> ",
+      "actions": [
+        { "type": "remove_token", "target": "MORPI" }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-04",
+      "order": 4,
+      "enabled": true,
+      "description": "Insere ERVOB na UZ4 entre PABES e TEGEP -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["PABES", "UZ4", "TEGEP"],
+          "tokens": ["PABES", "UZ4", "ERVOB", "UZ4", "TEGEP"]
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-05",
+      "order": 5,
+      "enabled": true,
+      "description": "Substitui MANDU por PULKU -> ",
+      "actions": [
+        { "type": "replace_token", "target": "MANDU", "tokens": ["PULKU"] }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-06",
+      "order": 6,
+      "enabled": true,
+      "description": "Substitui ESLID por PUDKA na rota UM417 ESLID MATMO -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["UM417", "ESLID", "MATMO"],
+          "tokens": ["UM417", "PUDKA", "MATMO"]
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-07",
+      "order": 7,
+      "enabled": true,
+      "description": "Remove o ponto MILOL quando a rota for MILOL RORIP -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["MILOL", "RORIP"],
+          "tokens": ["RORIP"]
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-08",
+      "order": 8,
+      "enabled": true,
+      "description": "Substitui rota contendo SCB290025/N0260F170 por /N0260F170 LOKAR -> ",
+      "conditions": {
+        "all": [
+          { "field": "route", "op": "contains", "value": "SCB290025/N0260F170" }
+        ]
+      },
+      "actions": [
+        { "type": "set_route_full", "tokens": ["/N0260F170", "LOKAR"] }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-09",
+      "order": 9,
+      "enabled": true,
+      "description": "Substitui EET/SBRF por EET/SBRE -> ",
+      "actions": [
+        { "type": "replace_eet_location", "target": "SBRF", "value": "SBRE" }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-10",
+      "order": 10,
+      "enabled": true,
+      "description": "Substitui a rota GILNI LUVSU pela rota GIMPO DOKRA 1733S04633W -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["GILNI", "LUVSU"],
+          "tokens": ["GIMPO", "DOKRA", "1733S04633W"]
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-11",
+      "order": 11,
+      "enabled": true,
+      "description": "Substitui IFR GILNI por REINA ENSIG -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["IFR", "GILNI"],
+          "tokens": ["REINA", "ENSIG"]
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-12",
+      "order": 12,
+      "enabled": true,
+      "description": "Insere POSMU entre KADOR e XUXUG -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["KADOR", "XUXUG"],
+          "tokens": ["KADOR", "POSMU", "XUXUG"]
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-13",
+      "order": 13,
+      "enabled": true,
+      "description": "Em ADEP SBSP/SBKP/SBGR e SID GERTU, remove EET SBCW e SBBS -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "in", "values": ["SBGR", "SBKP", "SBSP"] },
+          { "field": "route", "op": "contains", "value": "GERTU" },
+          { "field": "eet", "op": "length_gt", "intValue": 1 }
+        ]
+      },
+      "actions": [
+        {
+          "type": "remove_eet",
+          "values": ["SBCW", "SBBS"],
+          "when": {
+            "all": [
+              { "field": "eet", "op": "token_at", "index": 0, "value": "SBCW" },
+              { "field": "eet", "op": "token_at", "index": 1, "value": "SBBS" }
+            ]
+          },
+          "stopIfApplied": true
+        },
+        {
+          "type": "remove_eet",
+          "value": "SBBS",
+          "when": {
+            "all": [
+              { "field": "eet", "op": "token_at", "index": 0, "value": "SBBS" }
+            ]
+          },
+          "stopIfApplied": true
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-14",
+      "order": 14,
+      "enabled": true,
+      "description": "Em ADEP SBSP/SBKP/SBGR e SID LOKAR, remove EET SBCW e SBBS -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "in", "values": ["SBGR", "SBKP", "SBSP"] },
+          { "field": "route", "op": "contains", "value": "LOKAR" },
+          { "field": "eet", "op": "length_gt", "intValue": 1 }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "values": ["SBCW", "SBBS"] }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-15",
+      "order": 15,
+      "enabled": true,
+      "description": "Em ADEP SBSP/SBKP/SBGR e SID NUXEL, remove EET SBCW e SBBS -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "in", "values": ["SBGR", "SBKP", "SBSP"] },
+          { "field": "route", "op": "contains", "value": "NUXEL" },
+          { "field": "eet", "op": "length_gt", "intValue": 1 }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "values": ["SBCW", "SBBS"] }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-16",
+      "order": 16,
+      "enabled": true,
+      "description": "Em ADEP SBSP/SBKP/SBGR e SID OBLUG, remove EET SBCW e SBBS -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "in", "values": ["SBGR", "SBKP", "SBSP"] },
+          { "field": "route", "op": "contains", "value": "OBLUG" },
+          { "field": "eet", "op": "length_gt", "intValue": 1 }
+        ]
+      },
+      "actions": [
+        {
+          "type": "keep_only_last_eet",
+          "when": {
+            "all": [
+              { "field": "eet", "op": "length_gt", "intValue": 2 }
+            ]
+          },
+          "stopIfApplied": true
+        },
+        {
+          "type": "remove_eet",
+          "values": ["SBCW", "SBBS"]
+        }
+      ]
+    },
+    {
+      "id": "SBBS-MOD-17",
+      "order": 17,
+      "enabled": true,
+      "description": "Em ADEP SBSP/SBKP/SBGR e SID VUMEV, remove EET SBCW e SBBS quando houver 3 EET -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "in", "values": ["SBGR", "SBKP", "SBSP"] },
+          { "field": "route", "op": "contains", "value": "VUMEV" },
+          { "field": "eet", "op": "length_gt", "intValue": 2 }
+        ]
+      },
+      "actions": [
+        { "type": "remove_eet", "values": ["SBCW", "SBBS"] }
+      ]
+    }
+  ]
+}

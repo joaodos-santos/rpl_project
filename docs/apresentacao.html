@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Ferramenta de Tratamento de RPL — Apresentação</title>
+  <style>
+    :root {
+      --navy-950: #061126;
+      --navy-900: #0b1c3d;
+      --navy-800: #132c5c;
+      --navy-700: #1d4080;
+      --sky-600: #2563eb;
+      --sky-500: #3b82f6;
+      --sky-400: #38bdf8;
+      --sky-100: #e0f2fe;
+      --sky-50: #eff6ff;
+      --emerald-600: #16a34a;
+      --emerald-100: #dcfce7;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate-900);
+      background: #0f172a;
+      line-height: 1.4;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0;
+    }
+
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--slate-50);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media print {
+      html, body {
+        width: 1280px;
+        background: transparent;
+      }
+      body {
+        display: block;
+        padding: 0;
+        gap: 0;
+      }
+      .slide {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ============================================================
+       SLIDE 1 — CAPA INSTITUCIONAL
+       ============================================================ */
+    .slide-cover {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 48%, #15336b 100%);
+      color: var(--white);
+    }
+
+    .cover-bg-chart {
+      position: absolute;
+      inset: 0;
+      background-image: url("../frontend/public/chart-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.11;
+      mix-blend-mode: luminosity;
+      pointer-events: none;
+    }
+
+    .cover-grid-accent {
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(37, 99, 235, 0) 70%);
+      pointer-events: none;
+    }
+
+    .cover-top-stripe {
+      position: relative;
+      z-index: 2;
+      height: 6px;
+      background: linear-gradient(90deg, #38bdf8 0%, #2563eb 50%, #22c55e 100%);
+      flex-shrink: 0;
+    }
+
+    .cover-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 510px 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 36px 48px 28px 54px;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cover-logo-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+
+    .cover-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .cover-org {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cover-org-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sky-400);
+    }
+
+    .cover-org-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .cover-title {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .cover-subtitle {
+      font-size: 17px;
+      line-height: 1.5;
+      color: rgba(226, 232, 240, 0.9);
+      font-weight: 400;
+    }
+
+    .cover-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .cover-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .cover-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .browser-frame-dark {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    .browser-bar-dark {
+      height: 28px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .win-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .win-url {
+      margin-left: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .browser-frame-dark img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .cover-footer {
+      position: relative;
+      z-index: 2;
+      height: 44px;
+      padding: 0 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(6, 17, 38, 0.45);
+      font-size: 12px;
+      color: rgba(203, 213, 225, 0.85);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SLIDES DE CONTEÚDO (SLIDES 2 A 6) — CABEÇALHO E RODAPÉ
+       ============================================================ */
+    .top-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy-900) 0%, var(--sky-600) 65%, var(--sky-400) 100%);
+      flex-shrink: 0;
+    }
+
+    .slide-header {
+      padding: 20px 44px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sky-600);
+    }
+
+    .slide-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 16px;
+      border-left: 1px solid var(--slate-200);
+    }
+
+    .header-logo-text {
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .header-logo-text strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: 0.04em;
+    }
+
+    .header-logo-text span {
+      font-size: 10.5px;
+      color: var(--slate-500);
+    }
+
+    .header-logo img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .slide-content {
+      flex: 1;
+      padding: 20px 44px 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      height: 38px;
+      padding: 0 44px;
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--slate-500);
+      flex-shrink: 0;
+    }
+
+    .slide-num {
+      font-weight: 700;
+      color: var(--navy-900);
+      background: var(--slate-100);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Moldura de Print */
+    .shot-frame {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-bar {
+      height: 28px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .shot-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sky-600);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .shot-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .shot-img-wrap {
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shot-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Cards de destaque */
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-blue { background: var(--sky-50); color: var(--sky-600); border: 1px solid #bfdbfe; }
+    .icon-green { background: var(--emerald-100); color: var(--emerald-600); border: 1px solid #bbf7d0; }
+    .icon-amber { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fde68a; }
+    .icon-navy { background: #e8eef9; color: var(--navy-800); border: 1px solid #c7d6f2; }
+
+    .info-text h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 3px;
+    }
+
+    .info-text p {
+      font-size: 12.5px;
+      color: var(--slate-600);
+      line-height: 1.42;
+    }
+
+    .code-chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--slate-100);
+      color: var(--navy-900);
+      border: 1px solid #cbd5e1;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    /* ============================================================
+       SLIDE 2 — UPLOAD, VALIDAÇÃO E NOME DO RPL
+       ============================================================ */
+    .s2-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .s2-shots .shot-img-wrap {
+      height: 342px;
+    }
+
+    .s2-shots .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .s2-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+    }
+
+    .s2-cards .info-card {
+      padding: 13px 15px;
+      border-top: 3px solid var(--sky-600);
+    }
+
+    .s2-cards .info-card.card-green { border-top-color: var(--emerald-600); }
+    .s2-cards .info-card.card-amber { border-top-color: var(--amber-600); }
+
+    /* ============================================================
+       SLIDE 3 — ATUALIZAÇÃO DE AERÓDROMOS (BDS)
+       ============================================================ */
+    .s3-grid {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 32px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .s3-visual {
+      background: linear-gradient(160deg, #e8f1ff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .s3-visual-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-800);
+      background: var(--white);
+      border: 1px solid #cbd5e1;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .s3-card-img {
+      max-height: 468px;
+      max-width: 100%;
+      width: auto;
+      border-radius: 14px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+      border: 1px solid #cbd5e1;
+    }
+
+    .s3-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .s3-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .s3-banner h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .s3-banner p {
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.92);
+      line-height: 1.45;
+    }
+
+    .fir-badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .fir-badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    .s3-points {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .s3-points .info-card {
+      padding: 15px 18px;
+    }
+
+    .s3-points .info-text h3 {
+      font-size: 14.5px;
+    }
+
+    .s3-points .info-text p {
+      font-size: 13px;
+    }
+
+    /* ============================================================
+       SLIDE 4 & SLIDE 5 — PRINT DOMINANTE + COLUNA ANALÍTICA
+       ============================================================ */
+    .split-main {
+      display: grid;
+      grid-template-columns: 748px 1fr;
+      gap: 24px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .split-main .shot-img-wrap {
+      height: 468px;
+    }
+
+    .split-main .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .st-green { background: var(--emerald-100); color: #166534; }
+    .st-amber { background: var(--amber-100); color: #92400e; }
+    .st-red   { background: var(--red-100); color: #991b1b; }
+
+    .st-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .mini-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .mini-kpi {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .mini-kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--sky-400);
+      line-height: 1.1;
+    }
+
+    .mini-kpi-lbl {
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.88);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       SLIDE 6 — PRÓXIMAS EVOLUÇÕES (ROADMAP — SEM PRINTS)
+       ============================================================ */
+    .s6-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 18px 26px;
+      margin-bottom: 20px;
+    }
+
+    .s6-intro h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .s6-intro p {
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    .roadmap-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      flex: 1;
+    }
+
+    .roadmap-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 24px 22px 20px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 5px solid var(--sky-600);
+    }
+
+    .roadmap-card.rm-2 { border-top-color: var(--emerald-600); }
+    .roadmap-card.rm-3 { border-top-color: var(--amber-600); }
+
+    .rm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rm-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rm-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: #cbd5e1;
+      letter-spacing: -0.04em;
+    }
+
+    .roadmap-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.22;
+    }
+
+    .roadmap-card > p {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.48;
+    }
+
+    .rm-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .rm-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      line-height: 1.38;
+    }
+
+    .rm-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .s6-bottom-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-800);
+      background: #e8f1ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       SLIDE 1 — CAPA
+       ======================================================================= -->
+  <section class="slide slide-cover">
+    <div class="cover-bg-chart"></div>
+    <div class="cover-grid-accent"></div>
+    <div class="cover-top-stripe"></div>
+
+    <div class="cover-body">
+      <div class="cover-left">
+        <div class="cover-brand">
+          <div class="cover-logo-box">
+            <img src="../frontend/public/DECEA.png" alt="Brasão DECEA" />
+          </div>
+          <div class="cover-org">
+            <span class="cover-org-eyebrow">DECEA • SISCEAB</span>
+            <span class="cover-org-name">Departamento de Controle do Espaço Aéreo</span>
+          </div>
+        </div>
+
+        <h1 class="cover-title">Nova Ferramenta de Tratamento de RPL</h1>
+
+        <p class="cover-subtitle">
+          Interface unificada para os 4 CINDACTAs — agilidade, validação prévia e visão analítica
+        </p>
+
+        <div class="cover-pills">
+          <span class="cover-pill">
+            <span class="cover-pill-dot" style="background:#38bdf8;"></span>
+            SBBS • SBCW • SBRE • SBAZ
+          </span>
+          <span class="cover-pill">
+            <span class="cover-pill-dot" style="background:#22c55e;"></span>
+            Validação Prévia e Hot-Reload
+          </span>
+          <span class="cover-pill">
+            <span class="cover-pill-dot" style="background:#f59e0b;"></span>
+            Dashboard Operacional
+          </span>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <div class="browser-frame-dark">
+          <div class="browser-bar-dark">
+            <span class="win-dot" style="background:#ef4444;"></span>
+            <span class="win-dot" style="background:#f59e0b;"></span>
+            <span class="win-dot" style="background:#22c55e;"></span>
+            <span class="win-url">Ferramenta Única de Tratamento de RPL — Tela Inicial</span>
+          </div>
+          <img src="screenshots/01_home.png" alt="Tela inicial com os 4 CINDACTAs" />
+        </div>
+      </div>
+    </div>
+
+    <footer class="cover-footer">
+      <span>Ferramenta Única de Tratamento de Planos de Voo Repetitivos (RPL)</span>
+      <span>01 / 06</span>
+    </footer>
+  </section>
+
+  <!-- =======================================================================
+       SLIDE 2 — UPLOAD, VALIDAÇÃO E NOME DO RPL
+       ======================================================================= -->
+  <section class="slide">
+    <div class="top-stripe"></div>
+    <header class="slide-header">
+      <div class="header-left">
+        <span class="section-tag">Fluxo Operacional • Etapa 1</span>
+        <h2 class="slide-title">Upload, Validação Prévia e Nome do RPL</h2>
+      </div>
+      <div class="header-logo">
+        <div class="header-logo-text">
+          <strong>DECEA</strong>
+          <span>Ferramenta Única de RPL</span>
+        </div>
+        <img src="../frontend/public/DECEA.png" alt="DECEA" />
+      </div>
+    </header>
+
+    <div class="slide-content">
+      <div class="s2-shots">
+        <div class="shot-frame">
+          <div class="shot-bar">
+            <span class="shot-bar-left">
+              <span class="step-badge">1</span>
+              Upload validado e botão "Tratar RPL" liberado
+            </span>
+            <span class="shot-tag">CINDACTA III (SBRE)</span>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="screenshots/02_upload_validado.png" alt="Tela após upload e validação" />
+          </div>
+        </div>
+
+        <div class="shot-frame">
+          <div class="shot-bar">
+            <span class="shot-bar-left">
+              <span class="step-badge">2</span>
+              Definição obrigatória do Nome do RPL
+            </span>
+            <span class="shot-tag">Exemplo: RPL315</span>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="screenshots/03_modal_nome.png" alt="Modal Nome do RPL preenchido com RPL315" />
+          </div>
+        </div>
+      </div>
+
+      <div class="s2-cards">
+        <div class="info-card">
+          <div class="info-icon icon-blue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="info-text">
+            <h3>Validação Prévia no Upload</h3>
+            <p>Ao enviar o arquivo <span class="code-chip">.txt</span>, a ferramenta verifica imediatamente formato, cabeçalho e FIR correspondente, exibindo <strong>popups claros de erro</strong> em caso de inconsistência.</p>
+          </div>
+        </div>
+
+        <div class="info-card card-green">
+          <div class="info-icon icon-green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          </div>
+          <div class="info-text">
+            <h3>Liberação do Botão "Tratar RPL"</h3>
+            <p>Com o arquivo aprovado, o botão verde <strong>"Tratar RPL"</strong> é habilitado automaticamente — evitando retrabalho e garantindo segurança antes da execução das regras.</p>
+          </div>
+        </div>
+
+        <div class="info-card card-amber">
+          <div class="info-icon icon-amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <div class="info-text">
+            <h3>Nome do RPL igual ao SAGITARIO</h3>
+            <p>É obrigatório informar o <strong>mesmo Nome do RPL</strong> que será carregado no <strong>SAGITARIO</strong> (até <strong>8 caracteres alfanuméricos</strong>, ex.: <span class="code-chip">RPL315</span>), padronizando a identificação.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Nova Ferramenta de Tratamento de RPL • Fluxo de Validação e Execução</span>
+      <span class="slide-num">02 / 06</span>
+    </footer>
+  </section>
+
+  <!-- =======================================================================
+       SLIDE 3 — ATUALIZAÇÃO DE AERÓDROMOS (BDS)
+       ======================================================================= -->
+  <section class="slide">
+    <div class="top-stripe"></div>
+    <header class="slide-header">
+      <div class="header-left">
+        <span class="section-tag">Base de Localidades • Padronização Regional</span>
+        <h2 class="slide-title">Atualização de Aeródromos (BDS)</h2>
+      </div>
+      <div class="header-logo">
+        <div class="header-logo-text">
+          <strong>DECEA</strong>
+          <span>Ferramenta Única de RPL</span>
+        </div>
+        <img src="../frontend/public/DECEA.png" alt="DECEA" />
+      </div>
+    </header>
+
+    <div class="slide-content">
+      <div class="s3-grid">
+        <div class="s3-visual">
+          <span class="s3-visual-label">Card lateral dedicado na tela do CINDACTA</span>
+          <img class="s3-card-img" src="screenshots/03b_aerodromos_card.png" alt="Card vertical de atualização de aeródromos" />
+        </div>
+
+        <div class="s3-right">
+          <div class="s3-banner">
+            <div>
+              <h3>Suporte Unificado para os 4 CINDACTAs</h3>
+              <p>Todos os regionais dispõem do mesmo card dedicado para gerenciar o <span style="white-space:nowrap;"><span class="code-chip" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);">aerodromos.txt</span>,</span> exibindo a quantidade carregada e a data da última atualização.</p>
+            </div>
+            <div class="fir-badges">
+              <span class="fir-badge">SBBS</span>
+              <span class="fir-badge">SBCW</span>
+              <span class="fir-badge">SBRE</span>
+              <span class="fir-badge">SBAZ</span>
+            </div>
+          </div>
+
+          <div class="s3-points">
+            <div class="info-card">
+              <div class="info-icon icon-blue">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="info-text">
+                <h3>Atualização Periódica com a Lista da BDS</h3>
+                <p>É fundamental manter o arquivo atualizado periodicamente com a <strong>lista oficial de aeródromos da BDS</strong>, garantindo que localidades incluídas ou desativadas sejam refletidas no tratamento.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon icon-green">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="info-text">
+                <h3>Efeito Imediato na Ferramenta (Hot-Reload)</h3>
+                <p>Assim que o novo <span class="code-chip">.txt</span> é enviado pela interface, a lista entra em vigor <strong>instantaneamente em memória</strong> — sem reiniciar servidores ou interromper o trabalho das equipes.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon icon-navy">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              </div>
+              <div class="info-text">
+                <h3>Ordem Clara de Avaliação das Regras</h3>
+                <p>Quando configurada para a FIR, a ferramenta verifica primeiro se o <strong>ADEP</strong> consta na lista da BDS (excluindo os ausentes) e, em seguida, aplica normalmente todas as demais regras regionais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Nova Ferramenta de Tratamento de RPL • Gestão de Aeródromos (BDS)</span>
+      <span class="slide-num">03 / 06</span>
+    </footer>
+  </section>
+
+  <!-- =======================================================================
+       SLIDE 4 — CONSULTA DE PLANOS E DOWNLOADS
+       ======================================================================= -->
+  <section class="slide">
+    <div class="top-stripe"></div>
+    <header class="slide-header">
+      <div class="header-left">
+        <span class="section-tag">Resultados e Auditoria • Transparência Total</span>
+        <h2 class="slide-title">Consulta Dinâmica de Planos e Downloads</h2>
+      </div>
+      <div class="header-logo">
+        <div class="header-logo-text">
+          <strong>DECEA</strong>
+          <span>Ferramenta Única de RPL</span>
+        </div>
+        <img src="../frontend/public/DECEA.png" alt="DECEA" />
+      </div>
+    </header>
+
+    <div class="slide-content">
+      <div class="split-main">
+        <div class="shot-frame">
+          <div class="shot-bar">
+            <span class="shot-bar-left">
+              <span class="step-badge" style="background:#d97706;">✓</span>
+              4 arquivos gerados + plano modificado expandido em acordeão
+            </span>
+            <span class="shot-tag">Exemplo: ACN5128 (SBVC → SBSV)</span>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="screenshots/04_resultado_lista.png" alt="Tela de resultados com downloads e plano expandido" />
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="info-card">
+            <div class="info-icon icon-blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="info-text">
+              <h3>4 Arquivos Prontos para Download</h3>
+              <p>Acesso direto aos arquivos <span class="code-chip">_CORRIGIDO</span>, <span class="code-chip">_REMOVIDOS</span>, <span class="code-chip">_DETALHADO</span> e <span class="code-chip">_ESTATISTICA</span>, mantendo intacta a compatibilidade operacional.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon icon-amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="info-text">
+              <h3>Sinalização Visual por Cores</h3>
+              <p>Identificação imediata do destino de cada plano lido na listagem:</p>
+              <div class="status-legend">
+                <span class="status-pill st-green"><span class="st-dot" style="background:#16a34a;"></span>Verde: Sem alteração</span>
+                <span class="status-pill st-amber"><span class="st-dot" style="background:#d97706;"></span>Âmbar: Modificado</span>
+                <span class="status-pill st-red"><span class="st-dot" style="background:#dc2626;"></span>Vermelho: Excluído</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon icon-green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <div class="info-text">
+              <h3>Busca Dinâmica em Tempo Real</h3>
+              <p>Filtre instantaneamente por <strong>CALLSIGN</strong>, <strong>ADEP</strong> e <strong>ADES</strong> (isolados ou combinados), com paginação otimizada para arquivos com milhares de voos.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon icon-navy">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="info-text">
+              <h3>Expansão para Conferir Regra Aplicada</h3>
+              <p>Clique em qualquer voo para expandir na própria tela e visualizar a <strong>regra aplicada</strong> e o comparativo lado a lado entre o plano original e o final corrigido.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Nova Ferramenta de Tratamento de RPL • Auditoria de Planos e Arquivos de Saída</span>
+      <span class="slide-num">04 / 06</span>
+    </footer>
+  </section>
+
+  <!-- =======================================================================
+       SLIDE 5 — NOVO DASHBOARD OPERACIONAL
+       ======================================================================= -->
+  <section class="slide">
+    <div class="top-stripe"></div>
+    <header class="slide-header">
+      <div class="header-left">
+        <span class="section-tag">Visão Analítica • Apoio à Decisão</span>
+        <h2 class="slide-title">Novo Dashboard Operacional</h2>
+      </div>
+      <div class="header-logo">
+        <div class="header-logo-text">
+          <strong>DECEA</strong>
+          <span>Ferramenta Única de RPL</span>
+        </div>
+        <img src="../frontend/public/DECEA.png" alt="DECEA" />
+      </div>
+    </header>
+
+    <div class="slide-content">
+      <div class="split-main">
+        <div class="shot-frame">
+          <div class="shot-bar">
+            <span class="shot-bar-left">
+              <span class="step-badge" style="background:#0b1c3d;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              Distribuição horária dia a dia + voos em ordem cronológica
+            </span>
+            <span class="shot-tag">SBRE • Ciclo 26/11 a 02/12</span>
+          </div>
+          <div class="shot-img-wrap">
+            <img src="screenshots/05_dashboard.png" alt="Dashboard Operacional com gráfico horário e cronológico" />
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="mini-kpi-row">
+            <div class="mini-kpi">
+              <div class="mini-kpi-val">7 dias reais</div>
+              <div class="mini-kpi-lbl">Ciclo ordenado pela data inicial do RPL</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-val">00h – 23h</div>
+              <div class="mini-kpi-lbl">Distribuição EOBT (UTC) dia a dia</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon icon-blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="info-text">
+              <h3>Métricas dos Planos Corrigidos</h3>
+              <p>Todos os indicadores, rankings de operadores e gráficos refletem exclusivamente a base final <strong>já tratada</strong> <span style="white-space:nowrap;">(<span class="code-chip">_CORRIGIDO</span>),</span> retratando a demanda real prevista.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon icon-green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="info-text">
+              <h3>Ordem Cronológica por Datas Reais</h3>
+              <p>O sistema identifica automaticamente a data de vigência do RPL e apresenta os <strong>7 dias em ordem cronológica</strong> (ex.: Qui 26/11 a Qua 02/12), respeitando a janela de validade de cada voo.</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon icon-amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="info-text">
+              <h3>Gráfico Horário Navegável Dia a Dia</h3>
+              <p>Avance ou retroceda pelos dias do ciclo (<strong>&lt;</strong> e <strong>&gt;</strong>) — ou clique diretamente em qualquer barra diária — para inspecionar os horários de pico por data específica.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Nova Ferramenta de Tratamento de RPL • Inteligência Operacional por Ciclo</span>
+      <span class="slide-num">05 / 06</span>
+    </footer>
+  </section>
+
+  <!-- =======================================================================
+       SLIDE 6 — PRÓXIMAS EVOLUÇÕES (SEM PRINTS)
+       ======================================================================= -->
+  <section class="slide">
+    <div class="top-stripe"></div>
+    <header class="slide-header">
+      <div class="header-left">
+        <span class="section-tag">Visão de Futuro • Roadmap</span>
+        <h2 class="slide-title">Próximas Evoluções da Ferramenta</h2>
+      </div>
+      <div class="header-logo">
+        <div class="header-logo-text">
+          <strong>DECEA</strong>
+          <span>Ferramenta Única de RPL</span>
+        </div>
+        <img src="../frontend/public/DECEA.png" alt="DECEA" />
+      </div>
+    </header>
+
+    <div class="slide-content">
+      <div class="s6-intro">
+        <div>
+          <h3>Evolução contínua com foco em autonomia, rastreabilidade e padronização</h3>
+          <p>A nova arquitetura prepara a Ferramenta Única para incorporar recursos de gestão e inteligência histórica nos próximos ciclos.</p>
+        </div>
+        <span class="roadmap-pill">Roadmap • 3 Pilares</span>
+      </div>
+
+      <div class="roadmap-grid">
+        <!-- Bloco 1 -->
+        <article class="roadmap-card rm-1">
+          <div class="rm-head">
+            <div class="rm-icon icon-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <span class="rm-num">01</span>
+          </div>
+          <h3>Gestão de Regras pelo Próprio Usuário</h3>
+          <p>Autonomia operacional para que os regionais mantenham suas regras de exclusão e modificação diretamente pela interface web.</p>
+          <ul class="rm-list">
+            <li><span class="rm-check icon-blue">✓</span>Cadastro, edição e ativação de regras por FIR sem depender de deploy</li>
+            <li><span class="rm-check icon-blue">✓</span>Simulação prévia de impacto antes da publicação</li>
+            <li><span class="rm-check icon-blue">✓</span>Versionamento e registro de auditoria das alterações</li>
+          </ul>
+        </article>
+
+        <!-- Bloco 2 -->
+        <article class="roadmap-card rm-2">
+          <div class="rm-head">
+            <div class="rm-icon icon-green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <span class="rm-num">02</span>
+          </div>
+          <h3>Histórico e Comparação entre Semanas</h3>
+          <p>Armazenamento indexado pelo <strong>Nome do RPL</strong> (ex.: <span class="code-chip">RPL315</span>), permitindo cruzar dados entre semanas consecutivas.</p>
+          <ul class="rm-list">
+            <li><span class="rm-check icon-green">✓</span>Consulta rápida a processamentos anteriores e seus arquivos</li>
+            <li><span class="rm-check icon-green">✓</span>Comparativo semanal de volume de voos, picos horários e operadores</li>
+            <li><span class="rm-check icon-green">✓</span>Identificação automática de inclusão/remoção de rotas entre ciclos</li>
+          </ul>
+        </article>
+
+        <!-- Bloco 3 -->
+        <article class="roadmap-card rm-3">
+          <div class="rm-head">
+            <div class="rm-icon icon-amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </div>
+            <span class="rm-num">03</span>
+          </div>
+          <h3>Wiki Operacional Integrada</h3>
+          <p>Base de conhecimento incorporada à própria ferramenta, centralizando procedimentos e critérios técnicos de cada regional.</p>
+          <ul class="rm-list">
+            <li><span class="rm-check icon-amber">✓</span>Documentação viva das regras e particularidades de cada CINDACTA</li>
+            <li><span class="rm-check icon-amber">✓</span>Guias rápidos de validação, carga no SAGITARIO e atualização da BDS</li>
+            <li><span class="rm-check icon-amber">✓</span>Facilita o treinamento e a padronização entre equipes operacionais</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="s6-bottom-note">
+        Ferramenta Única de Tratamento de RPL — Padronização, agilidade e apoio à decisão operacional nos 4 CINDACTAs.
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span>Nova Ferramenta de Tratamento de RPL • Próximas Evoluções</span>
+      <span class="slide-num">06 / 06</span>
+    </footer>
+  </section>
+
+</body>
+</html>

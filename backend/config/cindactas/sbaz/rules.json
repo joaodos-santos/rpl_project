@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "fir": "SBAZ",
+  "exclusions": [],
+  "modifications": [
+    {
+      "id": "SBAZ-MOD-01",
+      "order": 1,
+      "enabled": true,
+      "description": "Insere coordenada antes de VURUP -> ",
+      "actions": [
+        {
+          "type": "insert_before_token",
+          "target": "VURUP",
+          "tokens": ["0316S04213W"],
+          "avoidDuplicate": true
+        }
+      ]
+    },
+    {
+      "id": "SBAZ-MOD-02",
+      "order": 2,
+      "enabled": true,
+      "description": "Insere coordenada entre PAPEL e GILMU -> ",
+      "actions": [
+        {
+          "type": "replace_sequence",
+          "sequence": ["PAPEL", "GILMU"],
+          "tokens": ["PAPEL", "0441S04243W", "GILMU"]
+        }
+      ]
+    },
+    {
+      "id": "SBAZ-MOD-03",
+      "order": 3,
+      "enabled": true,
+      "description": "Remove aerovia Z84 -> ",
+      "actions": [
+        { "type": "remove_token", "target": "Z84" }
+      ]
+    },
+    {
+      "id": "SBAZ-MOD-04",
+      "order": 4,
+      "enabled": true,
+      "description": "Em ADEP SBRB e ADES SBBR, insere EET SBBS -> ",
+      "conditions": {
+        "all": [
+          { "field": "adep", "op": "equals", "value": "SBRB" },
+          { "field": "ades", "op": "equals", "value": "SBBR" },
+          { "field": "eet", "op": "length_lt", "intValue": 3 },
+          { "field": "eet", "op": "not_contains", "value": "SBBS" }
+        ]
+      },
+      "actions": [
+        { "type": "insert_eet", "location": "SBBS", "elapsed": "0202" }
+      ]
+    }
+  ]
+}

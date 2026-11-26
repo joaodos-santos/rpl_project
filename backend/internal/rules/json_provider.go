@@ -112,6 +112,26 @@ func ParseAndCompileRuleFile(expectedFIR domain.FIR, data []byte) (*RuleFile, *R
 	}, nil
 }
 
+// GetRuleFile retorna uma cópia somente-leitura das definições carregadas do rules.json da FIR.
+func (p *JSONRuleProvider) GetRuleFile(fir domain.FIR) (*RuleFile, error) {
+	p.mu.RLock()
+	rf, ok := p.rawFiles[fir]
+	p.mu.RUnlock()
+	if !ok || rf == nil {
+		return nil, fmt.Errorf("definições de regras não encontradas para a FIR %s", fir)
+	}
+	excs := make([]RuleDefinition, len(rf.Exclusions))
+	copy(excs, rf.Exclusions)
+	mods := make([]RuleDefinition, len(rf.Modifications))
+	copy(mods, rf.Modifications)
+	return &RuleFile{
+		Version:       rf.Version,
+		FIR:           rf.FIR,
+		Exclusions:    excs,
+		Modifications: mods,
+	}, nil
+}
+
 // GetRuleSet retorna o conjunto de regras vigente para a FIR, injetando a regra unificada de
 // aerodromos.txt como primeira exclusão sempre que houver lista carregada para a FIR.
 func (p *JSONRuleProvider) GetRuleSet(fir domain.FIR) (*RuleSet, error) {

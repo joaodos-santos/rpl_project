@@ -10,6 +10,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/v1/cgna-status", s.handleCGNAStatus)
 	mux.HandleFunc("GET /api/v1/cindactas", s.handleListCindactas)
 
+	mux.HandleFunc("GET /api/v1/cindactas/{fir}/rules", s.handleGetRules)
+
 	mux.HandleFunc("POST /api/v1/cindactas/{fir}/validate", s.handleValidateRPL)
 	mux.HandleFunc("POST /api/v1/cindactas/{fir}/process", s.handleProcessRPL)
 

@@ -1,0 +1,43 @@
+version: "3.3"
+
+services:
+  rpl_frontend:
+    image: tratador_rpl_frontend:latest
+    container_name: rpl_frontend
+    restart: always
+    environment:
+      - VIRTUAL_HOST=rpl.tiop.cindacta3.intraer
+      - VIRTUAL_PORT=80
+      - APP_ENV=production
+    depends_on:
+      - rpl_backend
+    networks:
+      - proxy-network
+      - rpl-internal
+
+  rpl_backend:
+    image: tratador_rpl_backend:latest
+    container_name: rpl_backend
+    restart: always
+    environment:
+      - PORT=8080
+      - APP_ENV=production
+      - CONFIG_DIR=/opt/app/config/cindactas
+      - DEFAULT_CONFIG_DIR=/opt/app/default-config
+      - TEMP_JOBS_DIR=/tmp/rpl-jobs
+      - DETALHADOS_DIR=/opt/app/detalhados
+      - CGNA_PORTAL_URL=https://portal.cgna.intraer/sistemas/rpl
+    volumes:
+      - /tiop/dados-containers/tratarpl/detalhados:/opt/app/detalhados
+      - /tiop/dados-containers/tratarpl/config:/opt/app/config/cindactas
+    networks:
+      rpl-internal:
+        aliases:
+          - backend
+
+networks:
+  proxy-network:
+    external:
+      name: rdecntrs-gort
+  rpl-internal:
+    driver: bridge

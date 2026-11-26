@@ -7,15 +7,19 @@ services:
     restart: unless-stopped
     environment:
       - PORT=8080
-      - CONFIG_DIR=/app/config/cindactas
-      - UPLOADS_DIR=/app/uploads
+      - APP_ENV=development
+      - CONFIG_DIR=/opt/app/config/cindactas
+      - DEFAULT_CONFIG_DIR=/opt/app/default-config
+      - TEMP_JOBS_DIR=/tmp/rpl-jobs
+      - DETALHADOS_DIR=/opt/app/detalhados
       - CGNA_PORTAL_URL=https://portal.cgna.intraer/sistemas/rpl
     volumes:
-      # Monta o diretório de configuração do projeto para que o upload de aerodromos.txt
-      # via interface gráfica substitua diretamente o arquivo no projeto.
-      - ./backend/config/cindactas:/app/config/cindactas
-      # Persiste os uploads, arquivos gerados e relatórios de erro.
-      - ./uploads:/app/uploads
+      # Configurações locais (rules.json e aerodromos.txt) montadas para testes e hot-reload.
+      - ./backend/config/cindactas:/opt/app/config/cindactas
+      # Diretório local de arquivos _DETALHADO.txt persistentes por FIR (ignorado no Git).
+      - ./detalhados:/opt/app/detalhados
+      # Diretório temporário de jobs para download imediato com limpeza automática (>2h).
+      - ./tmp_storage:/tmp/rpl-jobs
     ports:
       - "8080:8080"
 
@@ -25,6 +29,8 @@ services:
       dockerfile: Dockerfile
     container_name: rpl-v2-frontend
     restart: unless-stopped
+    environment:
+      - APP_ENV=development
     depends_on:
       - backend
     ports:

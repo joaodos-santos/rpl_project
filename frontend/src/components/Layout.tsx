@@ -5,6 +5,7 @@ interface LayoutProps {
   subtitle?: string;
   onNavigateHome?: () => void;
   onOpenWiki?: () => void;
+  onOpenRules?: () => void;
   showBackHome?: boolean;
   children: React.ReactNode;
 }
@@ -14,6 +15,7 @@ export const Layout: React.FC<LayoutProps> = ({
   subtitle = 'Sistema Unificado de Tratamento de Planos de Voo Repetitivos — DECEA',
   onNavigateHome,
   onOpenWiki,
+  onOpenRules,
   showBackHome = false,
   children,
 }) => {
@@ -31,6 +33,11 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
 
           <nav className="topbar-actions">
+            {onOpenRules && (
+              <button type="button" className="btn btn-topbar" onClick={onOpenRules}>
+                Regras
+              </button>
+            )}
             {onOpenWiki && (
               <button type="button" className="btn btn-topbar" onClick={onOpenWiki}>
                 Wiki Operacional

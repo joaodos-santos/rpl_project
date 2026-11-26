@@ -67,6 +67,156 @@ type cindactaSummary struct {
 	Aerodromes            rules.AerodromeFileInfo `json:"aerodromes"`
 }
 
+type ruleFileReader interface {
+	GetRuleFile(fir domain.FIR) (*rules.RuleFile, error)
+}
+
+type ruleViewImpact struct {
+	Count          int            `json:"count"`
+	Callsigns      []string       `json:"callsigns"`
+	CallsignCounts map[string]int `json:"callsignCounts,omitempty"`
+}
+
+type ruleView struct {
+	ID          string                `json:"id"`
+	FIR         domain.FIR            `json:"fir"`
+	Order       int                   `json:"order"`
+	Kind        domain.RuleKind       `json:"kind"`
+	Enabled     bool                  `json:"enabled"`
+	Automatic   bool                  `json:"automatic,omitempty"`
+	Description string                `json:"description"`
+	Conditions  *rules.ConditionGroup `json:"conditions,omitempty"`
+	Actions     []rules.ActionSpec    `json:"actions,omitempty"`
+	Impact      *ruleViewImpact       `json:"impact,omitempty"`
+}
+
+type rulesListResponse struct {
+	FIR           domain.FIR              `json:"fir"`
+	Cindacta      string                  `json:"cindacta"`
+	Region        string                  `json:"region"`
+	Aerodromes    rules.AerodromeFileInfo `json:"aerodromes"`
+	JobID         string                  `json:"jobId,omitempty"`
+	JobMatched    bool                    `json:"jobMatched"`
+	Exclusions    []ruleView              `json:"exclusions"`
+	Modifications []ruleView              `json:"modifications"`
+}
+
+func (s *Server) handleGetRules(w http.ResponseWriter, r *http.Request) {
+	fir, err := domain.ParseFIR(r.PathValue("fir"))
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+
+	reader, ok := s.provider.(ruleFileReader)
+	if !ok {
+		writeError(w, http.StatusInternalServerError, "provedor de regras não suporta consulta declarativa")
+		return
+	}
+
+	rf, err := reader.GetRuleFile(fir)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+
+	info, _ := domain.GetCindactaInfo(fir)
+	aeroInfo := s.aerodromes.Info(fir)
+
+	jobID := strings.TrimSpace(r.URL.Query().Get("jobId"))
+	var jobMeta *storage.JobMeta
+	jobMatched := false
+	if jobID != "" && s.storage != nil {
+		if loaded, loadErr := s.storage.LoadJobMeta(jobID); loadErr == nil && loaded.FIR == fir {
+			jobMeta = loaded
+			jobMatched = true
+		}
+	}
+
+	makeImpact := func(ruleID string) *ruleViewImpact {
+		if !jobMatched || jobMeta == nil {
+			return nil
+		}
+		imp, exists := jobMeta.RuleImpacts[ruleID]
+		if !exists {
+			return &ruleViewImpact{Count: 0, Callsigns: []string{}}
+		}
+		cs := imp.Callsigns
+		if cs == nil {
+			cs = []string{}
+		}
+		return &ruleViewImpact{
+			Count:          imp.Count,
+			Callsigns:      cs,
+			CallsignCounts: imp.CallsignCounts,
+		}
+	}
+
+	exclusions := make([]ruleView, 0, len(rf.Exclusions)+1)
+	if aeroInfo.Configured {
+		autoID := fmt.Sprintf("%s-EXC-ADEP", fir)
+		suffix := string(fir)
+		if len(suffix) == 4 {
+			suffix = suffix[2:]
+		}
+		exclusions = append(exclusions, ruleView{
+			ID:          autoID,
+			FIR:         fir,
+			Order:       0,
+			Kind:        domain.RuleKindExclusion,
+			Enabled:     true,
+			Automatic:   true,
+			Description: fmt.Sprintf("ADEP não pertence à FIR-%s (lista aerodromos.txt da BDS)", suffix),
+			Impact:      makeImpact(autoID),
+		})
+	}
+
+	for _, def := range rf.Exclusions {
+		exclusions = append(exclusions, ruleView{
+			ID:          def.ID,
+			FIR:         fir,
+			Order:       def.Order,
+			Kind:        domain.RuleKindExclusion,
+			Enabled:     def.Enabled,
+			Description: strings.TrimSpace(strings.TrimRight(strings.TrimSpace(def.Description), ":")),
+			Conditions:  def.Conditions,
+			Impact:      makeImpact(def.ID),
+		})
+	}
+
+	modifications := make([]ruleView, 0, len(rf.Modifications))
+	for _, def := range rf.Modifications {
+		desc := strings.TrimSpace(def.Description)
+		desc = strings.TrimSpace(strings.TrimSuffix(desc, "->"))
+		modifications = append(modifications, ruleView{
+			ID:          def.ID,
+			FIR:         fir,
+			Order:       def.Order,
+			Kind:        domain.RuleKindModification,
+			Enabled:     def.Enabled,
+			Description: desc,
+			Conditions:  def.Conditions,
+			Actions:     def.Actions,
+			Impact:      makeImpact(def.ID),
+		})
+	}
+
+	resp := rulesListResponse{
+		FIR:           fir,
+		Cindacta:      info.Cindacta,
+		Region:        info.Region,
+		Aerodromes:    aeroInfo,
+		JobMatched:    jobMatched,
+		Exclusions:    exclusions,
+		Modifications: modifications,
+	}
+	if jobMatched {
+		resp.JobID = jobID
+	}
+
+	writeJSON(w, http.StatusOK, resp)
+}
+
 func (s *Server) handleListCindactas(w http.ResponseWriter, r *http.Request) {
 	list := domain.AllCindactas()
 	out := make([]cindactaSummary, 0, len(list))

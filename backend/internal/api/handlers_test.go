@@ -22,7 +22,8 @@ import (
 func setupTestAPI(t *testing.T) (*httptest.Server, string) {
 	t.Helper()
 	configDir := filepath.Join(t.TempDir(), "cindactas")
-	uploadsDir := filepath.Join(t.TempDir(), "uploads")
+	tempJobsDir := filepath.Join(t.TempDir(), "temp-jobs")
+	detalhadosDir := filepath.Join(t.TempDir(), "detalhados")
 
 	for _, fir := range []string{"sbbs", "sbre"} {
 		dir := filepath.Join(configDir, fir)
@@ -43,7 +44,7 @@ func setupTestAPI(t *testing.T) (*httptest.Server, string) {
 		t.Fatal(err)
 	}
 	proc := engine.NewProcessor(provider)
-	fileStore, err := storage.NewFileStorage(uploadsDir)
+	fileStore, err := storage.NewFileStorage(tempJobsDir, detalhadosDir)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -272,5 +273,158 @@ func TestAPIProcessRPLNameDownloadAndAerodromesReplace(t *testing.T) {
 	}
 	if string(savedAero) != "SBCT\nSBFL\n" {
 		t.Errorf("aerodromos.txt salvo no disco incorreto: %q", string(savedAero))
+	}
+}
+
+func TestGetRulesEndpointWithoutAndWithJobID(t *testing.T) {
+	ts, _ := setupTestAPI(t)
+
+	// 1. Consulta sem jobId: retorna regras normalmente, sem erro, incluindo regra automática de aerodromos.txt.
+	resp, err := http.Get(ts.URL + "/api/v1/cindactas/SBRE/rules")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("GET /rules status = %d", resp.StatusCode)
+	}
+
+	var listNoJob struct {
+		FIR        string `json:"fir"`
+		JobMatched bool   `json:"jobMatched"`
+		Aerodromes struct {
+			Configured bool `json:"configured"`
+			Count      int  `json:"count"`
+		} `json:"aerodromes"`
+		Exclusions []struct {
+			ID        string `json:"id"`
+			Automatic bool   `json:"automatic"`
+			Impact    *struct {
+				Count     int      `json:"count"`
+				Callsigns []string `json:"callsigns"`
+			} `json:"impact"`
+		} `json:"exclusions"`
+		Modifications []struct {
+			ID     string `json:"id"`
+			Impact *struct {
+				Count     int      `json:"count"`
+				Callsigns []string `json:"callsigns"`
+			} `json:"impact"`
+		} `json:"modifications"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&listNoJob); err != nil {
+		t.Fatal(err)
+	}
+	if listNoJob.FIR != "SBRE" || listNoJob.JobMatched {
+		t.Fatalf("resposta inesperada sem jobId: %+v", listNoJob)
+	}
+	if !listNoJob.Aerodromes.Configured || listNoJob.Aerodromes.Count != 2 {
+		t.Fatalf("aerodromos deveria estar configurado em SBRE: %+v", listNoJob.Aerodromes)
+	}
+	if len(listNoJob.Exclusions) != 5 || !listNoJob.Exclusions[0].Automatic || listNoJob.Exclusions[0].ID != "SBRE-EXC-ADEP" {
+		t.Fatalf("esperava 5 exclusões com SBRE-EXC-ADEP automática na posição 0, obtido %+v", listNoJob.Exclusions)
+	}
+	if len(listNoJob.Modifications) != 28 {
+		t.Fatalf("esperava 28 modificações em SBRE, obtido %d", len(listNoJob.Modifications))
+	}
+	if listNoJob.Exclusions[0].Impact != nil {
+		t.Errorf("sem jobId, impact deveria ser nil")
+	}
+
+	// 2. Processa um arquivo com 1 plano modificado (SBRE-MOD-28) e 1 plano excluído por aerodromos.txt (SBRE-EXC-ADEP).
+	sample := []byte("@     * ------------------------ *\r\n" +
+		"@        RPL RVSM SBRE - 26/11/26\r\n" +
+		"@     * ------------------------ *\r\n@\r\n\r\n" +
+		"#C 261126 AZU1001 1234567 261126 021226 IS A320/M SW/C SBRF 1200\r\n" +
+		"/N0450F360 DCT MUMAG PAPEL\r\n" +
+		"SBBE 0230 C/ EQPT/SDFG PBN/A1B1O2S2\r\n@\r\n" +
+		"#C 261126 TAM9999 1234567 261126 021226 IS A320/M SW/C SXXX 1300\r\n" +
+		"/N0450F360 DCT TESTE\r\n" +
+		"SBGR 0230 C/ EQPT/SDFG PBN/A1B1O2S2\r\n@\r\n")
+
+	procResp := postMultipart(t, ts.URL+"/api/v1/cindactas/SBRE/process", "RPL_SBRE.txt", sample, map[string]string{"rplName": "RPL315"})
+	defer procResp.Body.Close()
+	if procResp.StatusCode != http.StatusOK {
+		b, _ := io.ReadAll(procResp.Body)
+		t.Fatalf("POST /process falhou (%d): %s", procResp.StatusCode, string(b))
+	}
+	var procOut struct {
+		JobID string `json:"jobId"`
+	}
+	if err := json.NewDecoder(procResp.Body).Decode(&procOut); err != nil {
+		t.Fatal(err)
+	}
+
+	// 3. Consulta /rules?jobId=<jobID> e verifica contagens e CALLSIGNs exatos.
+	respJob, err := http.Get(ts.URL + "/api/v1/cindactas/SBRE/rules?jobId=" + procOut.JobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer respJob.Body.Close()
+	if respJob.StatusCode != http.StatusOK {
+		t.Fatalf("GET /rules?jobId status = %d", respJob.StatusCode)
+	}
+
+	var listWithJob struct {
+		JobMatched bool `json:"jobMatched"`
+		Exclusions []struct {
+			ID     string `json:"id"`
+			Impact *struct {
+				Count     int      `json:"count"`
+				Callsigns []string `json:"callsigns"`
+			} `json:"impact"`
+		} `json:"exclusions"`
+		Modifications []struct {
+			ID     string `json:"id"`
+			Impact *struct {
+				Count     int      `json:"count"`
+				Callsigns []string `json:"callsigns"`
+			} `json:"impact"`
+		} `json:"modifications"`
+	}
+	if err := json.NewDecoder(respJob.Body).Decode(&listWithJob); err != nil {
+		t.Fatal(err)
+	}
+	if !listWithJob.JobMatched {
+		t.Fatalf("esperava jobMatched=true para jobId válido da mesma FIR")
+	}
+
+	// SBRE-EXC-ADEP deve acusar TAM9999 (count=1).
+	excAdep := listWithJob.Exclusions[0]
+	if excAdep.Impact == nil || excAdep.Impact.Count != 1 || len(excAdep.Impact.Callsigns) != 1 || excAdep.Impact.Callsigns[0] != "TAM9999" {
+		t.Errorf("impacto inesperado em SBRE-EXC-ADEP: %+v", excAdep)
+	}
+
+	// SBRE-MOD-28 deve acusar AZU1001 (count=1).
+	foundMod28 := false
+	for _, m := range listWithJob.Modifications {
+		if m.ID == "SBRE-MOD-28" {
+			foundMod28 = true
+			if m.Impact == nil || m.Impact.Count != 1 || len(m.Impact.Callsigns) != 1 || m.Impact.Callsigns[0] != "AZU1001" {
+				t.Errorf("impacto inesperado em SBRE-MOD-28: %+v", m)
+			}
+		}
+	}
+	if !foundMod28 {
+		t.Errorf("SBRE-MOD-28 não encontrada na resposta")
+	}
+
+	// 4. Consulta /rules em outra FIR (SBBS) com jobId de SBRE deve responder 200 sem erro e com jobMatched=false.
+	respOther, err := http.Get(ts.URL + "/api/v1/cindactas/SBBS/rules?jobId=" + procOut.JobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer respOther.Body.Close()
+	if respOther.StatusCode != http.StatusOK {
+		t.Fatalf("GET /SBBS/rules?jobId=<SBRE> deveria retornar 200, obtido %d", respOther.StatusCode)
+	}
+	var otherOut struct {
+		JobMatched bool `json:"jobMatched"`
+	}
+	if err := json.NewDecoder(respOther.Body).Decode(&otherOut); err != nil {
+		t.Fatal(err)
+	}
+	if otherOut.JobMatched {
+		t.Errorf("jobId de SBRE não deveria ser associado a SBBS")
 	}
 }

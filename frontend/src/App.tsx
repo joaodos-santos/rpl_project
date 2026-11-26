@@ -3,12 +3,14 @@ import { ProcessResponse } from './api/client';
 import { CindactaPage } from './pages/CindactaPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { HomePage } from './pages/HomePage';
+import { RulesPage } from './pages/RulesPage';
 import { WikiPage } from './pages/WikiPage';
 
 type Route =
   | { name: 'home' }
   | { name: 'wiki' }
   | { name: 'cindacta'; fir: string }
+  | { name: 'rules'; fir: string }
   | { name: 'dashboard'; fir: string };
 
 const slugToFIR: Record<string, string> = {
@@ -32,6 +34,7 @@ function parseRoute(pathname: string): Route {
     const fir = slugToFIR[parts[1].toLowerCase()];
     if (fir) {
       if (parts[2] === 'dashboard') return { name: 'dashboard', fir };
+      if (parts[2] === 'rules') return { name: 'rules', fir };
       return { name: 'cindacta', fir };
     }
   }
@@ -95,6 +98,23 @@ export const App: React.FC = () => {
     );
   }
 
+  if (route.name === 'rules') {
+    const firResult = activeResult && activeResult.info.fir === route.fir ? activeResult : null;
+    return (
+      <RulesPage
+        fir={route.fir}
+        activeJobId={firResult?.jobId}
+        activeRplName={firResult?.rplName}
+        onBackToTreatment={() => navigate(`/cindacta/${route.fir.toLowerCase()}`)}
+        onNavigateHome={() => {
+          setActiveResult(null);
+          navigate('/');
+        }}
+        onOpenWiki={() => navigate('/wiki')}
+      />
+    );
+  }
+
   if (route.name === 'cindacta') {
     const firResult = activeResult && activeResult.info.fir === route.fir ? activeResult : null;
     return (
@@ -103,6 +123,7 @@ export const App: React.FC = () => {
         result={firResult}
         onResultChange={(res) => setActiveResult(res)}
         onOpenDashboard={(fir) => navigate(`/cindacta/${fir.toLowerCase()}/dashboard`)}
+        onOpenRules={(fir) => navigate(`/cindacta/${fir.toLowerCase()}/rules`)}
         onNavigateHome={() => {
           setActiveResult(null);
           navigate('/');

@@ -216,6 +216,79 @@ export async function fetchAerodromesInfo(fir: string): Promise<AerodromeFileInf
   return parseResponse<AerodromeFileInfo>(res);
 }
 
+export interface RuleConditionNode {
+  all?: RuleConditionNode[];
+  any?: RuleConditionNode[];
+  not?: RuleConditionNode;
+  field?: string;
+  op?: string;
+  value?: string;
+  values?: string[];
+  index?: number;
+  intValue?: number;
+}
+
+export interface RuleConditionGroup {
+  all?: RuleConditionNode[];
+  any?: RuleConditionNode[];
+  not?: RuleConditionNode;
+}
+
+export interface RuleActionSpec {
+  type: string;
+  when?: RuleConditionGroup;
+  stopIfApplied?: boolean;
+  field?: string;
+  target?: string;
+  sequence?: string[];
+  tokens?: string[];
+  value?: string;
+  values?: string[];
+  location?: string;
+  elapsed?: string;
+  index?: number;
+  avoidDuplicate?: boolean;
+}
+
+export interface RuleImpactView {
+  count: number;
+  callsigns: string[];
+  callsignCounts?: Record<string, number>;
+}
+
+export interface RuleItemView {
+  id: string;
+  fir: string;
+  order: number;
+  kind: 'exclusion' | 'modification';
+  enabled: boolean;
+  automatic?: boolean;
+  description: string;
+  conditions?: RuleConditionGroup;
+  actions?: RuleActionSpec[];
+  impact?: RuleImpactView;
+}
+
+export interface RulesListResponse {
+  fir: string;
+  cindacta: string;
+  region: string;
+  aerodromes: AerodromeFileInfo;
+  jobId?: string;
+  jobMatched: boolean;
+  exclusions: RuleItemView[];
+  modifications: RuleItemView[];
+}
+
+export async function fetchCindactaRules(
+  fir: string,
+  jobId?: string
+): Promise<RulesListResponse> {
+  const qs = jobId ? `?jobId=${encodeURIComponent(jobId)}` : '';
+  const res = await fetch(`/api/v1/cindactas/${encodeURIComponent(fir)}/rules${qs}`);
+  return parseResponse<RulesListResponse>(res);
+}
+
 export async function replaceAerodromesFile(
   fir: string,
   file: File

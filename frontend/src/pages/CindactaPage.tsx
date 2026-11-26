@@ -19,6 +19,7 @@ interface CindactaPageProps {
   result: ProcessResponse | null;
   onResultChange: (res: ProcessResponse | null) => void;
   onOpenDashboard: (fir: string) => void;
+  onOpenRules: (fir: string) => void;
   onNavigateHome: () => void;
   onOpenWiki: () => void;
 }
@@ -37,6 +38,7 @@ export const CindactaPage: React.FC<CindactaPageProps> = ({
   result,
   onResultChange,
   onOpenDashboard,
+  onOpenRules,
   onNavigateHome,
   onOpenWiki,
 }) => {
@@ -202,6 +204,7 @@ export const CindactaPage: React.FC<CindactaPageProps> = ({
       title={titleLabel}
       subtitle={subtitleLabel}
       onNavigateHome={onNavigateHome}
+      onOpenRules={() => onOpenRules(firUpper)}
       onOpenWiki={onOpenWiki}
       showBackHome
     >

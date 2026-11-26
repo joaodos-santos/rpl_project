@@ -1,7 +1,32 @@
-uploads/
+# Legado e massas de teste reais (dados operacionais)
 projeto-antigo/
+backend/testdata/real/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Exportações e pacotes Docker offline
+*.tar
+*.tar.gz
+
+# Diretórios temporários, uploads e detalhados locais
+tmp_storage/
+uploads/
+detalhados/
+
+# Dependências e artefatos de build do Frontend
 frontend/node_modules/
 frontend/dist/
+
+# Binários compilados e artefatos de teste em Go
 backend/rpl-server
+backend/bin/
+*.exe
+*.out
+*.test
+
+# Logs e arquivos de sistema
 *.log
 .DS_Store
+Thumbs.db

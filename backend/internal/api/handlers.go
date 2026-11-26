@@ -10,6 +10,7 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"rpl-v2/internal/analytics"
@@ -32,6 +33,7 @@ type Server struct {
 	aerodromes *rules.AerodromeStore
 	storage    *storage.FileStorage
 	cgnaClient *cgna.Client
+	wikiPath   string
 }
 
 // NewServer cria uma nova instância da API HTTP.
@@ -41,6 +43,7 @@ func NewServer(
 	aerodromes *rules.AerodromeStore,
 	store *storage.FileStorage,
 	cgnaClient *cgna.Client,
+	wikiPath string,
 ) *Server {
 	return &Server{
 		processor:  processor,
@@ -48,6 +51,7 @@ func NewServer(
 		aerodromes: aerodromes,
 		storage:    store,
 		cgnaClient: cgnaClient,
+		wikiPath:   wikiPath,
 	}
 }
 
@@ -58,6 +62,38 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleCGNAStatus(w http.ResponseWriter, r *http.Request) {
 	status := s.cgnaClient.FetchStatus(r.Context())
 	writeJSON(w, http.StatusOK, status)
+}
+
+type wikiResponse struct {
+	Content   string    `json:"content"`
+	UpdatedAt time.Time `json:"updatedAt"`
+}
+
+// handleGetWiki lê o arquivo wiki.md diretamente do disco a cada requisição (sem cache),
+// permitindo edições no servidor de produção sem reiniciar o container.
+func (s *Server) handleGetWiki(w http.ResponseWriter, r *http.Request) {
+	if strings.TrimSpace(s.wikiPath) == "" {
+		writeError(w, http.StatusNotFound, "Arquivo wiki.md não configurado")
+		return
+	}
+	info, err := os.Stat(s.wikiPath)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			writeError(w, http.StatusNotFound, "Arquivo wiki.md não encontrado")
+			return
+		}
+		writeError(w, http.StatusInternalServerError, "Erro ao acessar wiki.md")
+		return
+	}
+	data, err := os.ReadFile(s.wikiPath)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "Erro ao ler wiki.md")
+		return
+	}
+	writeJSON(w, http.StatusOK, wikiResponse{
+		Content:   string(data),
+		UpdatedAt: info.ModTime().UTC(),
+	})
 }
 
 type cindactaSummary struct {

@@ -280,6 +280,16 @@ export interface RulesListResponse {
   modifications: RuleItemView[];
 }
 
+export interface WikiResponse {
+  content: string;
+  updatedAt: string;
+}
+
+export async function fetchWiki(): Promise<WikiResponse> {
+  const res = await fetch('/api/v1/wiki');
+  return parseResponse<WikiResponse>(res);
+}
+
 export async function fetchCindactaRules(
   fir: string,
   jobId?: string

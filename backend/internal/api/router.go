@@ -8,6 +8,7 @@ func (s *Server) Routes() http.Handler {
 
 	mux.HandleFunc("GET /api/v1/health", s.handleHealth)
 	mux.HandleFunc("GET /api/v1/cgna-status", s.handleCGNAStatus)
+	mux.HandleFunc("GET /api/v1/wiki", s.handleGetWiki)
 	mux.HandleFunc("GET /api/v1/cindactas", s.handleListCindactas)
 
 	mux.HandleFunc("GET /api/v1/cindactas/{fir}/rules", s.handleGetRules)

@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -59,7 +60,8 @@ func main() {
 	fileStore.StartCleanupLoop(context.Background(), tempJobsMaxAge, tempJobsCleanupInterval)
 
 	cgnaClient := cgna.NewClient(cgnaURL)
-	srv := api.NewServer(processor, ruleProvider, aerodromeStore, fileStore, cgnaClient)
+	wikiPath := envOrDefault("WIKI_FILE", filepath.Join(configDir, "wiki.md"))
+	srv := api.NewServer(processor, ruleProvider, aerodromeStore, fileStore, cgnaClient, wikiPath)
 
 	httpServer := &http.Server{
 		Addr:              ":" + port,

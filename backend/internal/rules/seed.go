@@ -50,9 +50,9 @@ func SeedConfigDir(configDir, defaultConfigDir string) ([]string, error) {
 			return nil
 		}
 
-		// Copia somente arquivos de configuração conhecidos por FIR (rules.json e aerodromos.txt).
+		// Copia somente arquivos de configuração conhecidos (rules.json, aerodromos.txt e wiki.md).
 		name := strings.ToLower(d.Name())
-		if name != "rules.json" && name != "aerodromos.txt" {
+		if name != "rules.json" && name != "aerodromos.txt" && name != "wiki.md" {
 			return nil
 		}
 

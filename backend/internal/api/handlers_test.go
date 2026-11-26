@@ -49,7 +49,11 @@ func setupTestAPI(t *testing.T) (*httptest.Server, string) {
 		t.Fatal(err)
 	}
 
-	srv := api.NewServer(proc, provider, aeroStore, fileStore, cgna.NewClient("http://127.0.0.1:1"))
+	if err := os.WriteFile(filepath.Join(configDir, "wiki.md"), []byte("## 1 — Teste Wiki\n\n1. Passo inicial.\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	srv := api.NewServer(proc, provider, aeroStore, fileStore, cgna.NewClient("http://127.0.0.1:1"), filepath.Join(configDir, "wiki.md"))
 	ts := httptest.NewServer(srv.Routes())
 	t.Cleanup(ts.Close)
 	return ts, configDir
@@ -426,5 +430,54 @@ func TestGetRulesEndpointWithoutAndWithJobID(t *testing.T) {
 	}
 	if otherOut.JobMatched {
 		t.Errorf("jobId de SBRE não deveria ser associado a SBBS")
+	}
+}
+
+func TestGetWikiEndpointReadsLiveFromDisk(t *testing.T) {
+	ts, configDir := setupTestAPI(t)
+
+	// 1. Primeira leitura retorna conteúdo inicial e updatedAt preenchido.
+	resp1, err := http.Get(ts.URL + "/api/v1/wiki")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp1.Body.Close()
+	if resp1.StatusCode != http.StatusOK {
+		t.Fatalf("GET /wiki status = %d", resp1.StatusCode)
+	}
+	var w1 struct {
+		Content   string `json:"content"`
+		UpdatedAt string `json:"updatedAt"`
+	}
+	if err := json.NewDecoder(resp1.Body).Decode(&w1); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(w1.Content, "Passo inicial.") || w1.UpdatedAt == "" {
+		t.Fatalf("resposta inicial de /wiki inesperada: %+v", w1)
+	}
+
+	// 2. Edita wiki.md no disco sem reiniciar o servidor e verifica leitura imediata em tempo real.
+	updatedContent := "## 1 — Procedimento Editado no gort\n\n> Aviso atualizado ao vivo.\n"
+	if err := os.WriteFile(filepath.Join(configDir, "wiki.md"), []byte(updatedContent), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	resp2, err := http.Get(ts.URL + "/api/v1/wiki")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp2.Body.Close()
+	if resp2.StatusCode != http.StatusOK {
+		t.Fatalf("GET /wiki após edição status = %d", resp2.StatusCode)
+	}
+	var w2 struct {
+		Content   string `json:"content"`
+		UpdatedAt string `json:"updatedAt"`
+	}
+	if err := json.NewDecoder(resp2.Body).Decode(&w2); err != nil {
+		t.Fatal(err)
+	}
+	if w2.Content != updatedContent {
+		t.Errorf("GET /wiki não refletiu edição em tempo real: obtido %q, esperado %q", w2.Content, updatedContent)
 	}
 }

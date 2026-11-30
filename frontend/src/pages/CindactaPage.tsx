@@ -22,6 +22,7 @@ interface CindactaPageProps {
   onOpenRules: (fir: string) => void;
   onNavigateHome: () => void;
   onOpenWiki: () => void;
+  onOpenNotice: () => void;
 }
 
 const firThemeClass: Record<string, string> = {
@@ -41,6 +42,7 @@ export const CindactaPage: React.FC<CindactaPageProps> = ({
   onOpenRules,
   onNavigateHome,
   onOpenWiki,
+  onOpenNotice,
 }) => {
   const [info, setInfo] = useState<CindactaSummary | null>(null);
   const [aeroInfo, setAeroInfo] = useState<AerodromeFileInfo | null>(null);
@@ -196,7 +198,7 @@ export const CindactaPage: React.FC<CindactaPageProps> = ({
   const firUpper = fir.toUpperCase();
   const themeClass = firThemeClass[firUpper] || 'theme-sbbs';
   const titleLabel = info ? `${info.cindacta} — ${info.fir}` : `FIR ${firUpper}`;
-  const subtitleLabel = info ? info.region : 'Tratamento Automatizado de RPL';
+  const subtitleLabel = info ? info.region : 'RPL Unificado para Modernização Operacional';
   const isValidated = Boolean(validatedInfo?.valid && rplFile);
 
   return (
@@ -206,6 +208,7 @@ export const CindactaPage: React.FC<CindactaPageProps> = ({
       onNavigateHome={onNavigateHome}
       onOpenRules={() => onOpenRules(firUpper)}
       onOpenWiki={onOpenWiki}
+      onOpenNotice={onOpenNotice}
       showBackHome
     >
       {result ? (

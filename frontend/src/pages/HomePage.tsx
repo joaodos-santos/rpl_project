@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { CGNAStatus, CindactaSummary, fetchCGNAStatus, fetchCindactas } from '../api/client';
 import { Layout } from '../components/Layout';
+import { RumoWordmark } from '../components/RumoBrand';
 
 interface HomePageProps {
   onSelectCindacta: (fir: string) => void;
   onOpenWiki: () => void;
+  onOpenNotice: () => void;
 }
 
 type CGNAValidity = 'future' | 'current' | 'unavailable';
@@ -68,7 +70,11 @@ const firThemeMap: Record<string, { className: string; mapSrc: string; hq: strin
   SBAZ: { className: 'theme-sbaz', mapSrc: '/firs/sbaz.png?v=2', hq: 'Sede: Manaus - AM' },
 };
 
-export const HomePage: React.FC<HomePageProps> = ({ onSelectCindacta, onOpenWiki }) => {
+export const HomePage: React.FC<HomePageProps> = ({
+  onSelectCindacta,
+  onOpenWiki,
+  onOpenNotice,
+}) => {
   const [cindactas, setCindactas] = useState<CindactaSummary[]>([]);
   const [cgna, setCgna] = useState<CGNAStatus | null>(null);
   const [loading, setLoading] = useState(true);
@@ -104,15 +110,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCindacta, onOpenWiki
   const cgnaState = evaluateCGNAValidity(cgna);
 
   return (
-    <Layout onOpenWiki={onOpenWiki}>
+    <Layout onOpenWiki={onOpenWiki} onOpenNotice={onOpenNotice}>
       <section className="home-top-grid">
         <div className="card hero-card">
-          <span className="eyebrow">DECEA • Espaço Aéreo Brasileiro</span>
-          <h1>Selecione um Centro Regional para Tratamento do RPL</h1>
-          <p className="muted">
-            Ferramenta única para os 4 CINDACTAs com validação automática da FIR, múltiplas
-            modificações por plano e geração padronizada dos 4 arquivos de saída para o SAGITARIO.
-          </p>
+          <div className="hero-split">
+            <div className="hero-copy">
+              <span className="eyebrow">Ecossistema AXIS • DECEA</span>
+              <h1>
+                <RumoWordmark className="rumo-wordmark-hero" />
+                <span className="hero-subtitle-line">
+                  RPL Unificado para Modernização Operacional
+                </span>
+              </h1>
+              <p className="muted">
+                Ferramenta única para os 4 CINDACTAs com validação automática da FIR, múltiplas
+                modificações por plano e geração padronizada dos 4 arquivos de saída para o
+                SAGITARIO.
+              </p>
+            </div>
+            <div className="hero-media" aria-hidden="true">
+              <div className="hero-gif-frame">
+                <img
+                  src="/apresentacao.gif"
+                  alt="Apresentação visual do RUMO"
+                  className="hero-gif"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className={`card cgna-card cgna-${cgnaState.validity}`}>
@@ -204,7 +229,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCindacta, onOpenWiki
           <div>
             <strong>Precisa de apoio no procedimento operacional?</strong>
             <p className="muted small">
-              Consulte o checklist completo de download no CGNA, tratamento do arquivo e importação
+              Consulte o guia passo a passo de download no CGNA, tratamento do arquivo e importação
               na posição PLJ / GBDS do SAGITARIO.
             </p>
           </div>

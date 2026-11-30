@@ -9,6 +9,7 @@ interface DashboardPageProps {
   onProcessAnother: () => void;
   onNavigateHome: () => void;
   onOpenWiki: () => void;
+  onOpenNotice: () => void;
 }
 
 const firThemeClass: Record<string, string> = {
@@ -220,10 +221,10 @@ const DailyHourlyEOBTChart: React.FC<DailyHourlyEOBTChartProps> = ({
                   x2={width - padRight}
                   y1={y}
                   y2={y}
-                  stroke="#e2e8f0"
+                  stroke="rgba(63, 137, 166, 0.28)"
                   strokeDasharray={t === 0 ? undefined : '4 4'}
                 />
-                <text x={padLeft - 8} y={y + 4} textAnchor="end" fontSize="11" fill="#64748b">
+                <text x={padLeft - 8} y={y + 4} textAnchor="end" fontSize="11" fill="#BCCCDC">
                   {labelVal}
                 </text>
               </g>
@@ -249,7 +250,7 @@ const DailyHourlyEOBTChart: React.FC<DailyHourlyEOBTChartProps> = ({
                   width={barW}
                   height={Math.max(1, barH)}
                   rx={4}
-                  fill={isPeak ? '#ea580c' : isActive ? '#1d4ed8' : '#2563eb'}
+                  fill={isPeak ? '#FB923C' : isActive ? '#A4E6FF' : '#65D5FF'}
                   opacity={isActive ? 1 : 0.88}
                 />
                 {b.count > 0 && (
@@ -259,7 +260,7 @@ const DailyHourlyEOBTChart: React.FC<DailyHourlyEOBTChartProps> = ({
                     textAnchor="middle"
                     fontSize="10.5"
                     fontWeight="700"
-                    fill={isPeak ? '#c2410c' : '#334155'}
+                    fill={isPeak ? '#FDBA74' : '#F5FBFF'}
                   >
                     {b.count}
                   </text>
@@ -269,7 +270,7 @@ const DailyHourlyEOBTChart: React.FC<DailyHourlyEOBTChartProps> = ({
                   y={height - 14}
                   textAnchor="middle"
                   fontSize="11"
-                  fill="#475569"
+                  fill="#BCCCDC"
                 >
                   {b.label}
                 </text>
@@ -331,10 +332,10 @@ const ChronologicalDaysChart: React.FC<ChronologicalDaysChartProps> = ({
                   x2={width - padRight}
                   y1={y}
                   y2={y}
-                  stroke="#e2e8f0"
+                  stroke="rgba(63, 137, 166, 0.28)"
                   strokeDasharray={t === 0 ? undefined : '4 4'}
                 />
-                <text x={padLeft - 8} y={y + 4} textAnchor="end" fontSize="11" fill="#64748b">
+                <text x={padLeft - 8} y={y + 4} textAnchor="end" fontSize="11" fill="#BCCCDC">
                   {Math.round(maxVal * t)}
                 </text>
               </g>
@@ -359,9 +360,9 @@ const ChronologicalDaysChart: React.FC<ChronologicalDaysChartProps> = ({
                   width={barW}
                   height={Math.max(1, barH)}
                   rx={6}
-                  fill={isSelected ? '#2563eb' : isWeekend ? '#7c3aed' : '#059669'}
+                  fill={isSelected ? '#65D5FF' : isWeekend ? '#A78BFA' : '#34D399'}
                   opacity={isSelected ? 1 : 0.85}
-                  stroke={isSelected ? '#0f172a' : 'none'}
+                  stroke={isSelected ? '#F5FBFF' : 'none'}
                   strokeWidth={isSelected ? 2 : 0}
                 />
                 <text
@@ -370,7 +371,7 @@ const ChronologicalDaysChart: React.FC<ChronologicalDaysChartProps> = ({
                   textAnchor="middle"
                   fontSize="11.5"
                   fontWeight="700"
-                  fill="#0f172a"
+                  fill="#F5FBFF"
                 >
                   {d.count.toLocaleString('pt-BR')}
                 </text>
@@ -380,7 +381,7 @@ const ChronologicalDaysChart: React.FC<ChronologicalDaysChartProps> = ({
                   textAnchor="middle"
                   fontSize="11.5"
                   fontWeight={isSelected ? '800' : '700'}
-                  fill={isSelected ? '#1d4ed8' : '#334155'}
+                  fill={isSelected ? '#65D5FF' : '#F5FBFF'}
                 >
                   {d.shortLabel}
                 </text>
@@ -390,7 +391,7 @@ const ChronologicalDaysChart: React.FC<ChronologicalDaysChartProps> = ({
                   textAnchor="middle"
                   fontSize="10.5"
                   fontWeight={isSelected ? '700' : '500'}
-                  fill={isSelected ? '#1d4ed8' : '#64748b'}
+                  fill={isSelected ? '#A4E6FF' : '#BCCCDC'}
                 >
                   {d.shortDate}
                 </text>
@@ -410,6 +411,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   onProcessAnother,
   onNavigateHome,
   onOpenWiki,
+  onOpenNotice,
 }) => {
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
 
@@ -427,6 +429,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       subtitle={`Estatísticas calculadas sobre os planos resultantes (RPL ${dashboard.rplDate})`}
       onNavigateHome={onNavigateHome}
       onOpenWiki={onOpenWiki}
+      onOpenNotice={onOpenNotice}
       showBackHome
     >
       <div className={`dashboard-shell ${themeClass}`}>
@@ -517,7 +520,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             subtitle="Agrupado por prefixo ICAO / empresa"
             items={dashboard.byOperator}
             totalBase={summary.totalResulting}
-            accentColor="#2563eb"
+            accentColor="#65D5FF"
             searchable={false}
           />
         </div>
@@ -528,14 +531,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             subtitle="Aeródromos de partida nos planos corrigidos"
             items={dashboard.byADEP}
             totalBase={summary.totalResulting}
-            accentColor="#059669"
+            accentColor="#34D399"
           />
           <RankingChartCard
             title="Planos por ADES (Destino)"
             subtitle="Aeródromos de destino nos planos corrigidos"
             items={dashboard.byADES}
             totalBase={summary.totalResulting}
-            accentColor="#7c3aed"
+            accentColor="#A78BFA"
           />
         </div>
 
@@ -545,14 +548,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             subtitle="Trechos origem → destino mais frequentes"
             items={dashboard.byRoutePair}
             totalBase={summary.totalResulting}
-            accentColor="#ea580c"
+            accentColor="#FB923C"
           />
           <RankingChartCard
             title="Planos por Tipo de Aeronave"
             subtitle="Designador ICAO da aeronave"
             items={dashboard.byAircraftType}
             totalBase={summary.totalResulting}
-            accentColor="#0284c7"
+            accentColor="#38BDF8"
           />
         </div>
       </div>

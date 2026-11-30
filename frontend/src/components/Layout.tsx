@@ -1,4 +1,5 @@
 import React from 'react';
+import { RumoWordmark } from './RumoBrand';
 
 interface LayoutProps {
   title?: string;
@@ -6,16 +7,18 @@ interface LayoutProps {
   onNavigateHome?: () => void;
   onOpenWiki?: () => void;
   onOpenRules?: () => void;
+  onOpenNotice?: () => void;
   showBackHome?: boolean;
   children: React.ReactNode;
 }
 
 export const Layout: React.FC<LayoutProps> = ({
-  title = 'Tratamento Automatizado de RPL',
-  subtitle = 'Sistema Unificado de Tratamento de Planos de Voo Repetitivos — DECEA',
+  title,
+  subtitle = 'RPL Unificado para Modernização Operacional',
   onNavigateHome,
   onOpenWiki,
   onOpenRules,
+  onOpenNotice,
   showBackHome = false,
   children,
 }) => {
@@ -23,11 +26,33 @@ export const Layout: React.FC<LayoutProps> = ({
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand" onClick={onNavigateHome} role="button" tabIndex={0}>
+          <div
+            className="brand"
+            onClick={onNavigateHome}
+            onKeyDown={(e) => {
+              if ((e.key === 'Enter' || e.key === ' ') && onNavigateHome) {
+                e.preventDefault();
+                onNavigateHome();
+              }
+            }}
+            role="button"
+            tabIndex={0}
+          >
             <img src="/DECEA.png" alt="Logo DECEA" className="decea-logo" />
-            <div className="brand-badge">RPL</div>
+            <span className="brand-divider" aria-hidden="true" />
+            <img src="/RUMO_logo.png" alt="Logo RUMO" className="rumo-topbar-logo" />
             <div className="brand-text">
-              <div className="brand-title">{title}</div>
+              <div className="brand-title">
+                <RumoWordmark className="rumo-wordmark-topbar" />
+                {title && (
+                  <>
+                    <span className="brand-title-sep" aria-hidden="true">
+                      •
+                    </span>
+                    <span className="brand-page-title">{title}</span>
+                  </>
+                )}
+              </div>
               <div className="brand-subtitle">{subtitle}</div>
             </div>
           </div>
@@ -65,7 +90,26 @@ export const Layout: React.FC<LayoutProps> = ({
       <footer className="footer">
         <div className="footer-inner">
           <span>TIOP — CINDACTA III • Contato: (81) 2129-8293 • dossantosjbssj@fab.mil.br</span>
-          <span>Ferramenta Única de Tratamento RPL • v2</span>
+          <span className="footer-axis-block">
+            <span>
+              <RumoWordmark className="rumo-wordmark-footer" /> — Um produto do ecossistema{' '}
+              <strong className="axis-label">AXIS</strong>
+            </span>
+            {onOpenNotice && (
+              <>
+                <span className="footer-dot" aria-hidden="true">
+                  •
+                </span>
+                <button
+                  type="button"
+                  className="footer-notice-trigger"
+                  onClick={onOpenNotice}
+                >
+                  Sobre o RUMO
+                </button>
+              </>
+            )}
+          </span>
         </div>
       </footer>
     </div>

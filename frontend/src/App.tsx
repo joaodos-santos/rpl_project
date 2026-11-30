@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ProcessResponse } from './api/client';
+import {
+  RUMO_NOTICE_STORAGE_KEY,
+  WelcomeNoticeModal,
+} from './components/WelcomeNoticeModal';
 import { CindactaPage } from './pages/CindactaPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { HomePage } from './pages/HomePage';
@@ -45,9 +49,18 @@ function parseRoute(pathname: string): Route {
   return { name: 'home' };
 }
 
+function shouldShowInitialNotice(): boolean {
+  try {
+    return window.localStorage.getItem(RUMO_NOTICE_STORAGE_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
+
 export const App: React.FC = () => {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.pathname));
   const [activeResult, setActiveResult] = useState<ProcessResponse | null>(null);
+  const [showWelcomeNotice, setShowWelcomeNotice] = useState<boolean>(shouldShowInitialNotice);
 
   useEffect(() => {
     const onPopState = () => setRoute(parseRoute(window.location.pathname));
@@ -61,6 +74,21 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleCloseNotice = (dontShowAgain: boolean) => {
+    try {
+      if (dontShowAgain) {
+        window.localStorage.setItem(RUMO_NOTICE_STORAGE_KEY, '1');
+      } else {
+        window.localStorage.removeItem(RUMO_NOTICE_STORAGE_KEY);
+      }
+    } catch {
+      // Ignora restrições de armazenamento local
+    }
+    setShowWelcomeNotice(false);
+  };
+
+  const handleOpenNotice = () => setShowWelcomeNotice(true);
+
   // Garante regra de acesso: /dashboard só abre após um arquivo ser tratado naquela FIR.
   useEffect(() => {
     if (
@@ -72,35 +100,35 @@ export const App: React.FC = () => {
     }
   }, [route, activeResult]);
 
+  let content: React.ReactNode = null;
+
   if (route.name === 'wiki') {
-    return <WikiPage onNavigateHome={() => navigate('/')} />;
-  }
-
-  if (route.name === 'dashboard') {
-    if (!activeResult || activeResult.info.fir !== route.fir || !activeResult.dashboard) {
-      return null;
-    }
-    return (
-      <DashboardPage
-        fir={route.fir}
-        dashboard={activeResult.dashboard}
-        onBackToResult={() => navigate(`/cindacta/${route.fir.toLowerCase()}`)}
-        onProcessAnother={() => {
-          setActiveResult(null);
-          navigate(`/cindacta/${route.fir.toLowerCase()}`);
-        }}
-        onNavigateHome={() => {
-          setActiveResult(null);
-          navigate('/');
-        }}
-        onOpenWiki={() => navigate('/wiki')}
-      />
+    content = (
+      <WikiPage onNavigateHome={() => navigate('/')} onOpenNotice={handleOpenNotice} />
     );
-  }
-
-  if (route.name === 'rules') {
+  } else if (route.name === 'dashboard') {
+    if (activeResult && activeResult.info.fir === route.fir && activeResult.dashboard) {
+      content = (
+        <DashboardPage
+          fir={route.fir}
+          dashboard={activeResult.dashboard}
+          onBackToResult={() => navigate(`/cindacta/${route.fir.toLowerCase()}`)}
+          onProcessAnother={() => {
+            setActiveResult(null);
+            navigate(`/cindacta/${route.fir.toLowerCase()}`);
+          }}
+          onNavigateHome={() => {
+            setActiveResult(null);
+            navigate('/');
+          }}
+          onOpenWiki={() => navigate('/wiki')}
+          onOpenNotice={handleOpenNotice}
+        />
+      );
+    }
+  } else if (route.name === 'rules') {
     const firResult = activeResult && activeResult.info.fir === route.fir ? activeResult : null;
-    return (
+    content = (
       <RulesPage
         fir={route.fir}
         activeJobId={firResult?.jobId}
@@ -111,13 +139,12 @@ export const App: React.FC = () => {
           navigate('/');
         }}
         onOpenWiki={() => navigate('/wiki')}
+        onOpenNotice={handleOpenNotice}
       />
     );
-  }
-
-  if (route.name === 'cindacta') {
+  } else if (route.name === 'cindacta') {
     const firResult = activeResult && activeResult.info.fir === route.fir ? activeResult : null;
-    return (
+    content = (
       <CindactaPage
         fir={route.fir}
         result={firResult}
@@ -129,17 +156,26 @@ export const App: React.FC = () => {
           navigate('/');
         }}
         onOpenWiki={() => navigate('/wiki')}
+        onOpenNotice={handleOpenNotice}
+      />
+    );
+  } else {
+    content = (
+      <HomePage
+        onSelectCindacta={(fir) => {
+          setActiveResult(null);
+          navigate(`/cindacta/${fir.toLowerCase()}`);
+        }}
+        onOpenWiki={() => navigate('/wiki')}
+        onOpenNotice={handleOpenNotice}
       />
     );
   }
 
   return (
-    <HomePage
-      onSelectCindacta={(fir) => {
-        setActiveResult(null);
-        navigate(`/cindacta/${fir.toLowerCase()}`);
-      }}
-      onOpenWiki={() => navigate('/wiki')}
-    />
+    <>
+      {content}
+      <WelcomeNoticeModal isOpen={showWelcomeNotice} onClose={handleCloseNotice} />
+    </>
   );
 };

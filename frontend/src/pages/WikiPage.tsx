@@ -5,9 +5,10 @@ import { WikiMarkdown } from '../utils/markdownRenderer';
 
 interface WikiPageProps {
   onNavigateHome: () => void;
+  onOpenNotice: () => void;
 }
 
-export const WikiPage: React.FC<WikiPageProps> = ({ onNavigateHome }) => {
+export const WikiPage: React.FC<WikiPageProps> = ({ onNavigateHome, onOpenNotice }) => {
   const [wiki, setWiki] = useState<WikiResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -38,9 +39,10 @@ export const WikiPage: React.FC<WikiPageProps> = ({ onNavigateHome }) => {
 
   return (
     <Layout
-      title="Wiki — Procedimento Operacional RPL"
+      title="Wiki Operacional"
       subtitle="Guia passo a passo para tratamento e liberação de RPL no SAGITARIO"
       onNavigateHome={onNavigateHome}
+      onOpenNotice={onOpenNotice}
       showBackHome
     >
       <div className="wiki-page-wrap">

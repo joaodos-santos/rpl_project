@@ -14,6 +14,7 @@ interface RulesPageProps {
   onBackToTreatment: () => void;
   onNavigateHome: () => void;
   onOpenWiki: () => void;
+  onOpenNotice: () => void;
 }
 
 type KindFilter = 'all' | 'exclusion' | 'modification';
@@ -49,6 +50,7 @@ export const RulesPage: React.FC<RulesPageProps> = ({
   onBackToTreatment,
   onNavigateHome,
   onOpenWiki,
+  onOpenNotice,
 }) => {
   const [data, setData] = useState<RulesListResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -132,6 +134,7 @@ export const RulesPage: React.FC<RulesPageProps> = ({
       subtitle={subtitleLabel}
       onNavigateHome={onNavigateHome}
       onOpenWiki={onOpenWiki}
+      onOpenNotice={onOpenNotice}
       showBackHome
     >
       <div className={`rules-shell ${themeClass}`}>
